@@ -1,0 +1,83 @@
+import random
+import wavesystems.enemyai as waveen
+from ursina import *
+import playermovement
+import placeobj as pb
+import items.basicitem as ib
+import tileobject as tb
+from buildgrid import Storeplace
+import wavesystems.spawners as wavspan
+import random
+
+
+Costs = {
+    "smalldude":10,
+    "buffdude":60
+}
+
+
+#dncy - day night cycle
+
+CURRENTwave = 0
+class WaveUI(Entity):
+    def __init__(self,spawner,dncycycle):
+        super().__init__()
+        self.statec = dncycycle
+        self.wavenum = 0
+        self.spawn = spawner
+        #self.spawn = wavspan.spawner(grid,player)
+        #self.spawn.spawnpointsetter()
+        self.wave = Text(text=f"Wave{CURRENTwave}",y=0.38,)
+        self.Timefornextwave = 40 #80
+        self.increment = 5
+        self.current = 50
+        self.waveamount = 20
+        self.orgwaveamount = 10
+        self.shotimer = Text(text=self.current,y = 0.35)
+        self.wavelist = []
+        self.dudes = []
+        for x in Costs:
+            self.dudes.append(x)
+
+
+    def makewave(self):
+        #print(Costs.keys())
+        while self.waveamount >=10:
+            choice = random.choice(self.dudes)
+            if Costs[choice] <= self.waveamount:
+                self.waveamount -= Costs[choice]
+                self.wavelist.append(choice)
+
+    def input(self,key):
+        if key == "n":
+            self.current = 0
+
+
+
+    def update(self):
+
+
+        if self.spawn.enemyleft ==0:
+            self.shotimer.text = int(self.current)
+            #print(self.spawn.enemyleft)
+
+            if self.statec.state == "night" and self.current <= 0:
+                self.current = self.Timefornextwave
+                self.makewave()
+                self.spawn.setwaveparam(self.wavelist)
+                print(self.wavelist)
+                print(self.spawn.enemyleft)
+                wavspan.Wave1 = self.wavelist
+                self.spawn.spawnfunce()
+
+                self.wavenum +=1
+                self.orgwaveamount += self.orgwaveamount
+                self.waveamount = self.orgwaveamount
+                self.wave.text = f"Wave{self.wavenum}"
+            else:
+                self.current -= time.dt
+
+
+
+
+
