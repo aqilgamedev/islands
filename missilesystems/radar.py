@@ -1,5 +1,3 @@
-
-
 from ursina import *
 
 from missilesystems import rocketsilo

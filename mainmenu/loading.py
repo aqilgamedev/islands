@@ -26,7 +26,7 @@ loading = Animation(
 def loading_scr():
     loading.animate('alpha', 1, duration = 1)
     bg.animate('alpha', 0, duration = 7)
-    invoke(show_menu, delay = 6)
+    invoke(show_menu, delay = 5)
 
 
 

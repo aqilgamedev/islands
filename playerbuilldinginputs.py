@@ -10,6 +10,7 @@ class Seeinputs(Entity):
         self.tile = Storeplace()
         self.buid = Buildingsustem()
         self.itemtobuild = ""
+        self.config = False
         super().__init__()
 
     def update(self):
@@ -41,7 +42,7 @@ class Seeinputs(Entity):
             if mx < 0 or my < 0:
                 pass
             else:
-                if(held_keys["right mouse"]):
+                if(held_keys["right mouse"] and not self.config):
                     if(self.tile.checkiffree(gridpos) != True):
                         self.buid.remove(gridpos)
 

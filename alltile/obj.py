@@ -8,13 +8,18 @@ import alltile.cannon as cannon
 import missilesystems.radar as radar
 import missilesystems.rocketsilo as rocketsilo
 from  missilesystems.missilepartsmakers import *
+from dronesystem import drones,vault
 
 AllPlace =  {
     "box":basicube.Cube,
+
     "stone miner": miners.StoneMiner,
+    "electric miner":miners.ElectricMiner,
     "bench":bench.WorkBench,
     "stone":stt.Stone,
     "stone furnace":af.StoneFurnace,
+
+
     "gun turret":tt.turret,
     "foundry":af.Foundry,
     "arc furnace":af.Arcfurnace,
@@ -24,7 +29,10 @@ AllPlace =  {
     "rocketsilo":rocketsilo.RocketSilo,
     "rocketfactory":StructureAssembly,
     "FuelMaker":FuelMaker,
-    "Guidance":Guidance
+    "Guidance":Guidance,
+    "drone_loader":drones.DronePortLoader,
+    "drone_unloader":drones.DronePortUnloader,
+    "vault":vault.Vault,
 }
 #REQUIREMENTs
 #set tile name

@@ -1,18 +1,25 @@
+from typing import final
+
 from ursina import *
 
 import inventory
 from inventory import Inventory
+
+
+
+
+
 class item(Entity):
-    def __init__(self,texture,name):
+    def __init__(self):
         self.item = Entity(model="quad")
         self.item.scale = (0.5,0.5)
         self.item.z = -3
         self.item.layer = "item"
         super().__init__(parent=self.item)
-        self.item.texture = Texture(texture)
-        self.item.name = name
-        self.tex = texture
-        self.nam = name
+        self.item.texture = ""
+        self.item.name = ""
+        self.tex = "texture"
+        self.nam = ""
         self.item.collider = "box"
 
     def update(self):
@@ -34,8 +41,7 @@ class item(Entity):
 
 
 
-    def spawn(self):
-        return item(self.tex,self.item.name)
+
 
 
 

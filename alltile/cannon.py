@@ -118,6 +118,8 @@ class Cannon(Place):
 
         self.get_target()
 
+        if  not self.target.enabled:
+            self.target = None
 
         if self.target != None:
             self.firing = True

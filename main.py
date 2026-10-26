@@ -2,7 +2,7 @@ from ursina import *
 import threadpoint
 #----CS PRG--PURNINSULS#
 
-derectstart = False
+derectstart = True
 
 from gc import enable
 app = Ursina()

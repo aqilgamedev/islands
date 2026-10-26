@@ -13,6 +13,7 @@ class Place(Entity):
         self.pos = self.tile.world_position
         self.rotate = self.tile.world_rotation
         self.scripts = []
+        self.active = True
         super().__init__()
 
     def settexture(self,texture):

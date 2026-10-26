@@ -5,8 +5,18 @@ import missilesystems.rocketsilo
 from buildbutton import blocks as blocksdic
 import inventory
 import resnodegen
+import dronesystem.connector as conns
 nature = ["coal","iron","stone","tree"]
-
+"""
+0:blocks,
+1:player
+2:blocksstored,
+3:items
+4:resource nodes
+5:[wave ammount,currentwave]
+6:[daystime,dayspasse] - daynight cycle
+7:(STORECHANGES,Dronespaths)
+"""
 class Save:
     def __init__(self,world):
         savedic = []
@@ -28,14 +38,19 @@ class Save:
         player = {}
         player["name"] = "player"
         player["pos"] = [world.playerm.tile.position.x,world.playerm.tile.position.y,world.playerm.tile.position.z]
+
         savedic.append(player)
         savedic.append(blocksdic)
         savedic.append(inventory.ITEMS)
         formatedres = {}
         for rs in resnodegen.Nodes:
             formatedres[f"{rs}"] = resnodegen.Nodes[rs]
-        savedic.append(formatedres)
 
+        savedic.append(formatedres)
+        savedic.append(world.wavev.save())
+        savedic.append(world.days.save())
+        savedic.append(conns.save())
+        #dump in json file
         with open("truedata.json", "w") as td:
             json.dump(savedic,td,indent=4)
 

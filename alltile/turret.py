@@ -119,7 +119,16 @@ class turret(Place):
         self.get_target()
 
 
+
+
+
         if self.target != None:
+            if not self.target.enabled:
+                self.target = None
+                self.firing = False
+                return
+
+
             self.firing = True
             if self.target:
                 #self.target = None

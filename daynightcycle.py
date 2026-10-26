@@ -11,10 +11,17 @@ class TheCycle(Entity):
             alpha=0.80
         )
         super().__init__()
-        self.cycle_duration = 100
+        self.cycle_duration = 100 #100
         self.day_time = 0
         self.dayspassed = 0
         self.state = ""
+
+    def save(self):
+        return [self.day_time,self.dayspassed]
+
+    def load(self,lis):
+        self.day_time = lis[0]
+        self.dayspassed = lis[1]
 
     def update(self):
         hc = self.cycle_duration / 2

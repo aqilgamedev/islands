@@ -5,6 +5,16 @@ PLACED = {
 
 
 
+def gettile():
+    if mouse.is_outside:
+        return False
+    mousecords = mouse.world_point
+    mx = int(mousecords.x)
+    my = int(mousecords.y)
+    gridpos = (mx, my)
+    if gridpos in PLACED:
+        return PLACED[gridpos]
+
 
 class Storeplace:
 
@@ -34,6 +44,8 @@ class Storeplace:
 class hoverch(Entity):
     def __init__(self):
         super().__init__()
+
+
 
     def hovered2(self,tile):
         """

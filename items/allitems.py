@@ -1,14 +1,14 @@
 from items.basicitem import item
 from ursina import Func, Texture
-
+import items.allitemsdef as all
 
 
 
 ITEMSALL = {
-    "wood":item("images/logs.png", "wood").spawn,
-    "stone":item("images/sandstvein (3).png","stone").spawn,
-    "iron":item("images/ironvein (2).png","iron").spawn,
-    "coal":item("images/coal.png","coal").spawn
+    "wood":all.Wood,
+    "stone":all.Stone,
+    "iron":all.Iron,
+    "coal":all.Coal
 
 }
 

@@ -97,6 +97,8 @@ class createworld(Entity):
 
         self.build = Entity(model="quad",z=-3,texture="tilebuild.png")
         self.pause = False
+        #import threadpoint
+        #threadpoint.save()
 
     def update(self):
         if self.Building.builder.currentstate == "build":
@@ -137,7 +139,7 @@ class createworld(Entity):
             else:
                 camera.ui.enable()
                 uiofset(False)
-        if key == 'p':
+        if key == 'escape':
             print("unpause")
             self.pausee()
                 # Otherwise, pause it

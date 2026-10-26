@@ -35,6 +35,7 @@ class StoneFurnace(Place):
         self.text = Text("Not Enought",color= color.red)
         self.text.position=world_position_to_screen_position(Vec2(self.tile.x,self.tile.y))
         self.text.y += 0.2
+        self.factory = True
         print(self.text.position)
 
 
@@ -80,10 +81,9 @@ class StoneFurnace(Place):
 
     def update(self):
         hoverd = self.builg.hovered2(self)
-        if hoverd:
+        if hoverd and self.active:
 
             if held_keys["left mouse"] and self.cooking != True:
-
                 self.nowcooking()
 
 
@@ -98,7 +98,7 @@ class Foundry(Place):
                    ["coal",1]],
             "outp":["cast iron",4]
         }
-
+        self.factory = True
         self.tile.texture = Texture("images/foundrymachine.png")
         #self.tile.scale = 1.2,1.2,
         self.tile.orgin = .5,.5
@@ -166,7 +166,7 @@ class Foundry(Place):
     def update(self):
 
         hoverd = self.builg.hovered2(self)
-        if hoverd:
+        if hoverd and self.active:
             #print("hovered me")
             if held_keys["left mouse"] and self.cooking != True:
                 self.nowcooking()
@@ -176,6 +176,7 @@ class Foundry(Place):
 class Arcfurnace(Place):
     def __init__(self):
         super().__init__()
+        self.factory = True
         self.recipe = {
             "inp":[["cast iron",4],
                    ["coal",2]],
@@ -231,7 +232,7 @@ class Arcfurnace(Place):
             self.furnanim["on"].enable()
             self.furnanim["on"].start()
             # self.furnanim["idle"].disable()
-            print(self.furnanim["on"].position)
+            #print(self.furnanim["on"].position)
             for i in self.recipe["inp"]:
                 inv.ITEMS[i[0]] = inv.ITEMS[i[0]] - i[1]
             invoke(self.cook,delay=self.smeltime)
@@ -249,7 +250,7 @@ class Arcfurnace(Place):
     def update(self):
 
         hoverd = self.builg.hovered2(self)
-        if hoverd:
+        if hoverd and self.active:
             #print("hovered me")
             if held_keys["left mouse"] and self.cooking != True:
                 self.nowcooking()

@@ -27,6 +27,8 @@ import resnodegen
 import  mainmenu.pausemenu as pm
 import items.launchbutton as launchb
 import buildremoveselect as brs
+import items.wrench as wrench
+
 
 nature = {
     "tree":Tree,
@@ -34,6 +36,17 @@ nature = {
     "iron":Iron,
     "coal":Coal,
 }
+
+"""
+0:blocks,
+1:player
+2:blocksstored,
+3:items
+4:resource nodes
+5:[wave ammount,wavecount]
+6:daynight
+7:(STORECHANGES,Dronespaths)
+"""
 
 class LoadWorld(Entity):
     def __init__(self, gridd):
@@ -100,6 +113,7 @@ class LoadWorld(Entity):
         #camera.scale.xy_setter(5)
 
         self.days = TheCycle()
+        self.days.load(self.datar[6])
 
 
         en = []
@@ -111,10 +125,16 @@ class LoadWorld(Entity):
         self.inv = ImprovedInventory()
         self.playerm = player(self.grid, self.inv)
         self.playerm.tile.position = playerp["pos"]
+        #buildscript
         self.Building = buildbutton.Building(self.grid,self.inv.ui)
         self.thegun = BaseGun(self.playerm)
+        #special items
         self.gui = GunUi(self.thegun)
         self.bgui = launchb.ButtonUi()
+        #not yet in createwrld
+        self.config = wrench.Wrenchui(self.Building.builder)
+
+        self.config.load(self.datar[7])
 
         mrissile = mr.Radar(self.playerm,self.inv,self.Building)
 
@@ -139,6 +159,7 @@ class LoadWorld(Entity):
         self.spawner = sp.spawner(self.grid, self.playerm)
         self.spawner.spawnpointsetter()
         self.wavev = wave.WaveUI(self.spawner,self.days)
+        self.wavev.load(self.datar[5])
 
         self.build = Entity(model="quad",z=-3,texture="tilebuild.png")
         self.pause = False
@@ -182,7 +203,7 @@ class LoadWorld(Entity):
             else:
                 camera.ui.enable()
                 uiofset(False)
-        if key == 'p':
+        if key == 'escape':
             print("unpause")
             self.pausee()
                 # Otherwise, pause it

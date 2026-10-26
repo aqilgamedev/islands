@@ -8,6 +8,7 @@ blocks = {
     "stone furnace":0,
     "foundry":0,
     "stone miner":0,
+    "electric miner":10,
     "arc furnace":0,
     "box":0,
     "gun turret":0,
@@ -15,8 +16,16 @@ blocks = {
     "radar":1,
     "rocketsilo":0,
     "rocketfactory":1,
+
     "FuelMaker":1,
-    "Guidance":1
+    "Guidance":1,
+
+    "drone_loader": 10,
+    "drone_unloader": 10,
+
+    "vault":10,
+
+
 
 }
 
@@ -38,7 +47,11 @@ icons = {    'stone furnace': "furnace.png",
              "rocketsilo":"missilesystems/rocketpad/l1_silo_1.png",
              "rocketfactory":"missilesystems/topmissile (2).png",
              "FuelMaker":"fuel.png",
-             "Guidance":"fuel.png"
+             "Guidance":"fuel.png",
+             "drone_loader":"dronesystem/cargo loader.png",
+             "drone_unloader":"dronesystem/cargo unloader.png",
+             "vault":"dronesystem/vault.png",
+             "electric miner":"images/full mining drill.png",
              }
 
 turrets = {
@@ -51,7 +64,7 @@ class Building(Entity):
     def __init__(self,grid,parent):
 
         self.t = []
-        for m in range(0,2):
+        for m in range(0,3):
             en = Entity(parent=parent)
             self.t.append(en)
 
@@ -62,16 +75,19 @@ class Building(Entity):
         self.bt = []
         t = 0
         tempd = {}
+
         for i in blocks:
+            t += 1
             if t != 8:
                 tempd[i] = blocks[i]
-                t += 1
             else:
                 print(t)
                 t = 0
                 self.bt.append(tempd)
                 tempd = {}
                 tempd[i] = blocks[i]
+
+        print(tempd)
 
         self.bt.append(tempd)
         print(self.bt)
@@ -96,9 +112,8 @@ class Building(Entity):
         #self.mains = ButtonList(self.buttons_dic, font='VeraMono.ttf', button_height=1.5, popup=0,
          #                  clear_selected_on_enable=False,
           #                 scale=(1, 1))
-        self.turr = ButtonList(self.turr_dic, font='VeraMono.ttf', button_height=1.5, popup=0,
-                          clear_selected_on_enable=False,
-                          scale=(1, 1))
+        for i in self.t[1:]:
+            i.disable()
         self.builder = pib.Seeinputs(grid)
         self.selected = Text(text="",position=(0.3,-.12),color=color.black)
         #self.selectbuildset = ButtonGroup(('main', 'turrets',), origin=(-.5, 0), position=(0.3, -.18))
@@ -200,7 +215,7 @@ def setupbuild(dic,par,blockss):
     for i in blockss:
         if (4 > ix):
             bt = buildui(0.59583336, (ix * -.12) + 0.109444444, 10,icons[i],par)
-            bt.tooltip = Tooltip(i)
+            bt.my_button.tooltip = Tooltip(i)
             ix += 1
             bt.my_button.on_click = dic[i]
 

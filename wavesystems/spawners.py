@@ -1,4 +1,7 @@
 import random
+
+from ursina.ursinastuff import invoke
+
 import wavesystems.enemyai as waveen
 from ursina import *
 import playermovement
@@ -36,6 +39,8 @@ class spawner(Entity):
         self.enemyleft = 0
         self.count = 0
         self.wavesgone = False
+        self.active = []
+        self.deactive = []
 
     def update(self):
         pass
@@ -52,8 +57,16 @@ class spawner(Entity):
             print("nest form spawner", len(self.spawnpoint))
             #print(self.spawnpoint)
             point = self.spawnpoint[self.count]
-            enn = ENEMYTYPE[self.wave.pop()](self.player,point,self)
+            deaden = len(self.deactive)
+            enn = None
+            for i in range(deaden):
+                enn = self.deactive[i].reactive(self.player.tile,point)
+            if deaden == 0:
+                enn = ENEMYTYPE[self.wave.pop()](self.player.tile,point,self)
             #enn.y *= 2
+
+            self.active.append(enn.enemy)
+
             self.count += 1
             if self.count == len(self.spawnpoint):
                 self.count=0

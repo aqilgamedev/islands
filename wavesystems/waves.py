@@ -12,7 +12,7 @@ import random
 
 Costs = {
     "smalldude":10,
-    "buffdude":60
+    "buffdude":1000
 }
 
 
@@ -28,10 +28,10 @@ class WaveUI(Entity):
         #self.spawn = wavspan.spawner(grid,player)
         #self.spawn.spawnpointsetter()
         self.wave = Text(text=f"Wave{CURRENTwave}",y=0.38,)
-        self.Timefornextwave = 40 #80
+        self.Timefornextwave = 80 #80#40
         self.increment = 5
-        self.current = 50
-        self.waveamount = 20
+        self.current = 50#50
+        self.waveamount = 50
         self.orgwaveamount = 10
         self.shotimer = Text(text=self.current,y = 0.35)
         self.wavelist = []
@@ -39,7 +39,13 @@ class WaveUI(Entity):
         for x in Costs:
             self.dudes.append(x)
 
+    def save(self):
+        return [self.waveamount,CURRENTwave]
 
+    def load(self,amount):
+        global CURRENTwave
+        self.waveamount = amount[0]
+        CURRENTwave = amount[1]
     def makewave(self):
         #print(Costs.keys())
         while self.waveamount >=10:
