@@ -8,7 +8,8 @@ ITEMSALL = {
     "wood":all.Wood,
     "stone":all.Stone,
     "iron":all.Iron,
-    "coal":all.Coal
+    "coal":all.Coal,
+    "titanium":all.Titanium,
 
 }
 
@@ -20,7 +21,9 @@ ItemTexture ={
     "coal":"images/coal.png",
     "cast iron":"images/castiron.png",
     "brick":"images/bricki.png",
-    "steel":"steel.png"
+    "steel":"steel.png",
+    "titanium":"titanium/titanium_i.png",
+    "titanium ingot":"titanium/titanium_ingot.png",
 
 }
 

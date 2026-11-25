@@ -9,6 +9,9 @@ import missilesystems.radar as radar
 import missilesystems.rocketsilo as rocketsilo
 from  missilesystems.missilepartsmakers import *
 from dronesystem import drones,vault
+from alltile.ammomakers import *
+
+from alltile.powergen import Steamgen
 
 AllPlace =  {
     "box":basicube.Cube,
@@ -18,8 +21,6 @@ AllPlace =  {
     "bench":bench.WorkBench,
     "stone":stt.Stone,
     "stone furnace":af.StoneFurnace,
-
-
     "gun turret":tt.turret,
     "foundry":af.Foundry,
     "arc furnace":af.Arcfurnace,
@@ -27,12 +28,15 @@ AllPlace =  {
     "cannon":cannon.Cannon,
     "radar":radar.Radarblock,
     "rocketsilo":rocketsilo.RocketSilo,
-    "rocketfactory":StructureAssembly,
-    "FuelMaker":FuelMaker,
-    "Guidance":Guidance,
+    "alloyfurance":Alloyfurnace,
+    "electrolyser":FuelMaker,
+    "Guidance":Warhaead,
     "drone_loader":drones.DronePortLoader,
     "drone_unloader":drones.DronePortUnloader,
     "vault":vault.Vault,
+    "bulletrounds":Bulletrounds,
+    "cannonrounds":Cannonrounds,
+    "steamgen":Steamgen
 }
 #REQUIREMENTs
 #set tile name

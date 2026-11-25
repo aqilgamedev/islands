@@ -2,13 +2,14 @@ from ursina import *
 from ursina.prefabs.health_bar import HealthBar
 
 ITEMS = {
-    "wood":10,
-    "stone":20,
-    "iron":20,
-    "coal":20,
+    "wood":0,
+    "stone":0,
+    "iron":0,
+    "coal":0,
     "cast iron":0,
     "brick":0,
-    "steel":0
+    "titanium ingot":0,
+    "raw titanium":0
 }
 
 Texture = {
@@ -18,7 +19,9 @@ Texture = {
     "coal":"images/coal.png",
     "cast iron":"images/castiron.png",
     "brick":"images/bricki.png",
-    "steel":"steel.png"
+    "steel":"steel.png",
+    "titanium ingot":"titanium/titanium_ingot.png",
+    "raw titanium":"titanium/titanium_i.png"
 
 }
 

@@ -1,9 +1,26 @@
 from ursina import *
 import creategrid
 import random
+import ast
 Nests = {}
 
 #(islanps):{}
+"""
+{"o,100":[[],[],[]]
+}"""
+def loadnest(data):
+    for k in data:
+        land = ast.literal_eval(k)
+        Nests[land] = data[k]
+        for i in data[k]:
+            TNests(i)
+
+def savenest():
+    pos = {}
+    for i in Nests:
+        print(i)
+        pos[f"{i}"] = Nests[i]
+    return pos
 
 class TNests(Entity):
     def __init__(self,pos):
@@ -49,7 +66,7 @@ class EnemyNests(Entity):
         self.nestamountotplace = 2
 
         self.placenests()
-        print("done?")
+        #print("done?")
 
 
 

@@ -45,7 +45,9 @@ class Missile(Entity):
                 self.timer -= time.dt
                 if self.timer <= 0:
                     truetrail = Trail(self.b.position)
-                    timer = self.orgtime
+                    print("trail real")
+                    truetrail.z = -9
+                    self.timer = self.orgtime
                 #truetrail.parent = b
                 self.timera += time.dt
                 self.b.z = -10

@@ -76,6 +76,7 @@ class BaseGun(Entity):
         self.gunlook.scale_y = 1.5
         self.mou = Entity(model="quad",z=-3,scale=0.2,parent=self)
 
+
     def disablegun(self):
         self.gunlook.disable()
         self.disable()

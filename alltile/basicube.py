@@ -13,6 +13,7 @@ class Cube(Place):
        # self.nature = False
         self.natural = False
         self.tile.health = 100
+        self.tile.name = "box"
         self.c = 100
         self.health = HealthBar(parent=self.tile,x=-.5,value=self.tile.health,show_text=False,scale=(1,0.1))
         self.tile.texture = "brick"
@@ -29,7 +30,7 @@ class Cube(Place):
             self.c = self.tile.health
             self.health.value = self.c
             self.health.enable()
-            invoke(self.off,delay=2)
+            #invoke(self.off,delay=2)
 
         if self.tile.health <=0:
             del bg.PLACED[(self.tile.position.x,self.tile.position.y)]

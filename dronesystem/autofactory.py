@@ -1,4 +1,5 @@
 from ursina import *
+import buildgrid
 
 from placeobj import Place
 #pos:the thing
@@ -25,23 +26,53 @@ class AutoCrafter(Entity):
 
         self.unsinp = []
         print(self.inputitems)
-        self.maxitem = 10
+        self.maxitem = 20
         self.items = []
         self.max_storage = 10
         self.smeltime = 2
         self.cooking = False
         self.state = "receieve"
+        self.mhover = buildgrid.hoverch()
 
         self.indi = Entity(model="quad",parent=self,position=(.25,-.25,-4),color=color.red,scale=.1)
 
+        rectiptext = ""
+        for i in self.recipe["inp"]:
+            rectiptext += f"{i[0]}x{i[1]}+"
+
+        rectiptext += f":{self.recipe["outp"][0]}x{self.recipe["outp"][1]}"
+        self.recipeindi = Text(text=rectiptext,
+            parent=self.tile,
+            position=(0, .8),
+            scale=10,
+            billboard=True,
+            color=color.white,)
+        """
+        self.recipe = {
+            "inp":[["stone",2],
+                   ["coal",1]],
+            "outp":["brick",2]
+        }"""
         #recieve processing output
+
+        self.tile.powergen = False
+        self.tile.pactive = False
+
+        if hasattr(self.fac.tile,"powergen"):
+            self.tile.powergen = True
 
 
     def deposited(self,inv):
         #print("yea u here",self.state)
         #inv[0] in self.inputitems
+        if self.tile.powergen:
+            if not self.tile.pactive:
+                return
         if self.state =="receieve":
             #print("cond1",inv[0])
+            if not inv in self.inputitems.keys():
+                print_warning("error with furnace",inv)
+                return
             if  len(self.inputitems[inv]) <= self.maxitem:
                 #print("??",self.inputitems[inv])
                 self.indi.color = color.yellow
@@ -66,6 +97,7 @@ class AutoCrafter(Entity):
         self.unsinp = []
 
     def update(self):
+        self.recipeindi.enabled = self.mhover.hovered2(self)
         if self.state == "processing" and self.cooking != True:
             self.newcook()
         if self.state == "output":
@@ -73,6 +105,8 @@ class AutoCrafter(Entity):
                 #print("heyy")
                 self.state = "receieve"
                 #print(self.state)
+
+
 
     def cancraft(self,rec):
         ready = False

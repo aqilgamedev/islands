@@ -7,7 +7,7 @@ import buildgrid
 
 import alltile.obj as objs
 from alltile.tree import Tree
-from alltile.stone import Stone, Coal, Iron
+from alltile.stone import Stone, Coal, Iron, Raw_Titanium
 import ast
 import inventory
 #rest all
@@ -28,13 +28,14 @@ import  mainmenu.pausemenu as pm
 import items.launchbutton as launchb
 import buildremoveselect as brs
 import items.wrench as wrench
-
+import wavesystems.enemynests as nestload
 
 nature = {
     "tree":Tree,
     "stone":Stone,
     "iron":Iron,
     "coal":Coal,
+    "raw titanium":Raw_Titanium
 }
 
 """
@@ -46,6 +47,7 @@ nature = {
 5:[wave ammount,wavecount]
 6:daynight
 7:(STORECHANGES,Dronespaths)
+8:nest pos
 """
 
 class LoadWorld(Entity):
@@ -75,13 +77,14 @@ class LoadWorld(Entity):
         blocksload(self.datar[2])
         builder = brs.Buildingsustem()
         blockss =   self.datar[0]
-
+        all = Entity()
         for bl in blockss:
             pos = ast.literal_eval(bl)
             #print(pos)
             if blockss[bl] in nature:
                 obj = nature[blockss[bl]]()
                 obj.tile.position = pos[0], pos[1], -3
+                obj.tile.parent = all
                 save.add(pos, obj)
             else:
                 #ch = objs.AllPlace[blocks[bl]]()
@@ -93,6 +96,7 @@ class LoadWorld(Entity):
 
             #obj.tile.position.z = -3
 
+        all.combine()
 
         playerp = self.datar[1]
         inventory.ITEMS = self.datar[3]
@@ -137,6 +141,13 @@ class LoadWorld(Entity):
         self.config.load(self.datar[7])
 
         mrissile = mr.Radar(self.playerm,self.inv,self.Building)
+        nestpos = self.datar[8]
+
+        nestload.loadnest(nestpos)
+
+        #for i in nestpos:
+          #  nestload.TNests(i)
+
 
 
 

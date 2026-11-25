@@ -1,5 +1,7 @@
 
 from ursina import *
+from ursina.ursinastuff import invoke
+
 from creategrid import *
 import threading
 import queue
@@ -34,17 +36,17 @@ def load():
                 import loadworld
                 World = loadworld.LoadWorld(g)
                 #World = createworldmain.createworld(g)
+                print("succes")
 
-            else:
+            """else:
                 enmislands[pos] = g
 
             print(enmislands)
             if len(enmislands) >= 4:
                 import wavesystems.enemynests as nests
-                nests.EnemyNests(enmislands)
+                nests.EnemyNests(enmislands)"""
 
 
-                print("succes")
 
 
 

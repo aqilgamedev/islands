@@ -32,13 +32,13 @@ def save():
     for i in Dronespaths:
         start =i.tile.position
         end = Dronespaths[i].tile.position
-        print("look up ")
+        #print("look up ")
         sp = f"{(int(start.x),int(start.y))}"
         ep = [int(end.x),int(end.y)]
         modify[sp] = ep
 
 
-    return (STORECHANGES,modify)
+    return (modify,STORECHANGES)
 
 
 
@@ -52,26 +52,32 @@ class ConnectDronesPorts(Entity):
         self.builg = buildgrid.hoverch()
         self.selected_source = None
         self.drones = []
-        self.identicator = Entity(model="quad",scale=2,z=-5)
+        self.identicator = Entity(model="quad",scale=10,z=-5)
         self.active = False
         self.pf = buildgrid.Storeplace()
 
     def upgload(self,data):
-        for i in data[0]:
-            trt = (i[0],i[1])
+        global Dronespaths,STORECHANGES
+        for i in data[1]:
+            trt = ((i[0]),(i[1]))
+            if self.pf.checkiffree(trt):
+                continue
             tile = buildgrid.PLACED[trt]
+
             self.Changetoautomate(tile)
+            #STORECHANGES.append(tile)
 
         #Dronespaths[(self.selected_source,gridpos)] = (clicked_bldg,gridpos)
-        if data[1] == {}:
-            print("no right")
+        if data[0] == {}:
+            #print("no right")
             return
-        for i in data[1]:
-            j = data[1][i]
-            print(data[1][i])
+        for i in data[0]:
+            j = data[0][i]
+            #print(data[0][i])
             self.drones.append(
                 drones.TransportDrone(source=buildgrid.PLACED[ast.literal_eval(i)],
                                       target=buildgrid.PLACED[(j[0],j[1])]))
+            Dronespaths[buildgrid.PLACED[ast.literal_eval(i)]] = buildgrid.PLACED[(j[0],j[1])]
 
 
     def Changetoautomate(self,tilei):
@@ -81,17 +87,27 @@ class ConnectDronesPorts(Entity):
         self.storeconnectors.append(newfac)
 
     def update(self):
+        global Dronespaths
         for i in self.storeconnectors:
-            if i in scene.entities:
+            #lag inducer
+            if i:
                 pass
             else:
+                print_info("removed yea")
                 self.storeconnectors.remove(i)
 
-        """for i,j in Dronespaths.values():
-            if i in scene.entities:
+        deleate = None
+        for i,j in Dronespaths.items():
+            if i in scene.entities and j in scene.entities:
                 pass 
             else:
-                self.storeconnectors.remove(i)"""
+                print_info("removed pathway")
+                deleate = i
+
+                #self.storeconnectors.remove(i)
+                #self.storeconnectors.remove(j)
+        if deleate != None:
+            Dronespaths.pop(i)
 
     def input(self,key):
         if not self.active:

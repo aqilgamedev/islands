@@ -6,7 +6,9 @@ from buildbutton import blocks as blocksdic
 import inventory
 import resnodegen
 import dronesystem.connector as conns
-nature = ["coal","iron","stone","tree"]
+import wavesystems.enemynests as nests
+import dronesystem.savelogisticinsql as savedi
+nature = ["coal","iron","stone","tree","raw titanium"]
 """
 0:blocks,
 1:player
@@ -50,6 +52,9 @@ class Save:
         savedic.append(world.wavev.save())
         savedic.append(world.days.save())
         savedic.append(conns.save())
+        savedic.append(nests.savenest())
+        print(conns.save())
+        #savedi.saveinsql()
         #dump in json file
         with open("truedata.json", "w") as td:
             json.dump(savedic,td,indent=4)

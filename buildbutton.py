@@ -4,26 +4,25 @@ import playerbuilldinginputs as pib
 import items.allitems
 blocks = {
 
-    "bench":1,
-    "stone furnace":0,
-    "foundry":0,
-    "stone miner":0,
-    "electric miner":10,
-    "arc furnace":0,
-    "box":0,
-    "gun turret":0,
-    "cannon":1,
-    "radar":1,
-    "rocketsilo":0,
-    "rocketfactory":1,
-
-    "FuelMaker":1,
-    "Guidance":1,
-
-    "drone_loader": 10,
-    "drone_unloader": 10,
-
-    "vault":10,
+"bench": 1,
+        "stone furnace": 0,
+        "foundry": 0,
+        "stone miner": 0,
+        "electric miner": 0,
+        "arc furnace": 0,
+        "box": 0,
+        "gun turret": 0,
+        "cannon": 0,
+        "radar": 0,
+        "rocketsilo": 0,
+        "alloyfurance": 0,
+        "electrolyser": 0,
+        "Guidance": 0,
+        "drone_loader": 0,
+        "drone_unloader": 0,
+        "vault": 0,
+         "bulletrounds":0,
+        "steamgen":0,
 
 
 
@@ -45,13 +44,16 @@ icons = {    'stone furnace': "furnace.png",
              "radar":"radarspin.png",
              "missilesilo":"radarspin.png",
              "rocketsilo":"missilesystems/rocketpad/l1_silo_1.png",
-             "rocketfactory":"missilesystems/topmissile (2).png",
-             "FuelMaker":"fuel.png",
+             "alloyfurance":"missilesystems/alloy furnace static.png",
+             "electrolyser":"missilesystems/electrolyser.png",
              "Guidance":"fuel.png",
              "drone_loader":"dronesystem/cargo loader.png",
              "drone_unloader":"dronesystem/cargo unloader.png",
              "vault":"dronesystem/vault.png",
              "electric miner":"images/full mining drill.png",
+             "bulletrounds":"images/ammomakerfiles/bulletmaker.png",
+             "cannonrounds":"images/ammomakerfiles/cannonround.png",
+             "steamgen":"images/steamgen.png"
              }
 
 turrets = {

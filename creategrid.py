@@ -1,8 +1,10 @@
 from perlinnoise import  Noise
 from ursina import *
 import random
-quad = load_model("quad",use_deepcopy=True)
 
+
+
+quad = load_model("quad",use_deepcopy=True)
 
 
 

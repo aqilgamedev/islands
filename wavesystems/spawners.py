@@ -9,7 +9,7 @@ import placeobj as pb
 import items.basicitem as ib
 import tileobject as tb
 from buildgrid import Storeplace
-from wavesystems.buffenemy import BuffEnemy
+from wavesystems.properbuffenemy import BuffEnemy
 #import wavesystems.enemyai as waveen
 import wavesystems.enemynests as nests
 
@@ -56,22 +56,30 @@ class spawner(Entity):
         if self.spawnpoint != []:
             print("nest form spawner", len(self.spawnpoint))
             #print(self.spawnpoint)
-            point = self.spawnpoint[self.count]
+            try:
+                point = self.spawnpoint[self.count]
+            except:
+                invoke(self.spawnfunce, delay=2)
             deaden = len(self.deactive)
             enn = None
-            for i in range(deaden):
-                enn = self.deactive[i].reactive(self.player.tile,point)
+            #for i in range(deaden):
             if deaden == 0:
-                enn = ENEMYTYPE[self.wave.pop()](self.player.tile,point,self)
+                enn = ENEMYTYPE[self.wave.pop()](self.player.tile,point,self).enemy
+            else:
+                offenemy = self.deactive.pop()
+                enn = offenemy.reactive(self.player.tile, point)
+
+                self.wave.pop()
             #enn.y *= 2
 
-            self.active.append(enn.enemy)
-
+            self.active.append(enn)
+            print(len(self.active))
             self.count += 1
             if self.count == len(self.spawnpoint):
                 self.count=0
 
         if self.wave != []:
+            print("still present")
             invoke(self.spawnfunce,delay=2)
 
 

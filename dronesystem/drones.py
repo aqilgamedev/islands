@@ -8,7 +8,7 @@ from placeobj import Place
 class DronePortLoader(Place):
     def __init__(self):
         super().__init__()
-
+        self.mhover = buildgrid.hoverch()
         self.tile.texture = Texture("dronesystem/cargo loader.png")
         self.tile.name = "drone_loader"
         self.nam = "drone_loader"
@@ -21,19 +21,57 @@ class DronePortLoader(Place):
         self.neigbours = []
         self.drposrt = False
         self.intial = False
+        self.holdtype = ""
 
 
 
 
         self.label = Text(
-            text=f"{len(self.items)}",
+            text=f"{self.holdtype}:{len(self.items)}",
             parent=self.tile,
-            position=(0, .2, 0),
+            position=(0, .8),
             scale=10,
             billboard=True,
-            color=color.white
-        )
+            color=color.white,
 
+        )
+        self.label.disable()
+        invoke(self.heavylogic, delay=1)
+
+    def heavylogic(self):
+        for i in self.neigbours:
+            # print(PLACED)
+            # print(i)
+            pg = buildgrid.Storeplace()
+
+            if not pg.checkiffree(i):
+                b = buildgrid.PLACED[i]
+                if hasattr(b, "patners"):
+                    # print("no vault")
+                    # print_on_screen("vault active wrks ")
+                    if self.tile.position in b.patners:
+                        if b.patners[self.tile.position]:
+                            if self.holdtype == "":
+                                if b.items != []:
+                                    self.holdtype = b.items[0]
+                            if len(b.items) > 0 and len(self.items) <= self.max_storage:
+                                it = b.take(self.tile.position)
+                                # print_on_screen(it)
+                                self.items.append(it)
+                            elif len(self.items) >= self.max_storage:
+                                b.imfullsry(self.tile.position)
+                    else:
+                        b.register(self.tile.position)
+                        # print("??")
+                elif hasattr(b, "items"):
+
+                    if len(b.items) > 0 and len(self.items) < self.max_storage:
+                        if self.holdtype == "":
+                            self.holdtype = b.items[0]
+                        it = b.items.pop()
+                        self.items.append(it)
+                        # print("yep")
+        invoke(self.heavylogic,delay=1)
     def intializepos(self):
         pos = (self.tile.x,self.tile.y)
         d = [-1, 1]
@@ -50,33 +88,19 @@ class DronePortLoader(Place):
         if not self.intial:
             self.intializepos()
             self.intial = True
-            print("checked")
-        if time.time() % 0.5 < 0.9:
-            for i in self.neigbours:
-                # print(PLACED)
-                # print(i)
-                pg = buildgrid.Storeplace()
-                if not pg.checkiffree(i):
-                    b = buildgrid.PLACED[i]
-                    if hasattr(b, "patners"):
-                        # print("no vault")
-                        if self.position in b.patners:
-                            if b.patners[self.position]:
+            #print("checked")
 
-                                if len(b.items) > 0 and len(self.items) < self.max_storage:
-                                    it = b.take(self.position)
-                                    self.items.append(it)
-                                elif len(self.items) >= self.max_storage:
-                                    b.imfullsry(self.position)
-                        else:
-                            b.register(self.position)
-                            # print("??")
-                    elif hasattr(b, "items"):
-                        if len(b.items) > 0 and len(self.items) < self.max_storage:
-                            it = b.items.pop()
-                            self.items.append(it)
-                            # print("yep")
-            self.label.text = f"{len(self.items)}"
+        if self.items == []:
+            self.holdtype = ""
+
+        self.label.enabled = self.mhover.hovered2(self)
+
+
+
+
+        if time.time() % 0.5 < 0.9:
+
+            self.label.text = f"{self.holdtype}:{len(self.items)}"
 
 
 
@@ -91,6 +115,9 @@ class DronePortUnloader(Place):
         self.nam = "drone_unloader"
         self.natural = False
 
+
+        self.mhover = buildgrid.hoverch()
+
         self.postocheck = [-1, 1]
         self.neibours = []
         self.items = []
@@ -99,15 +126,46 @@ class DronePortUnloader(Place):
         self.drposrt = True
         self.tile.drposrt = True
         self.intial = False
+        self.holdtype = ""
 
         self.label = Text(
             text=f"{len(self.items)}",
             parent=self.tile,
-            position=(0, -.2, 0),
+            position=(0, .8),
             scale=10,
             billboard=True,
             color=color.white
         )
+
+        invoke(self.logic, delay=1)
+
+    def logic(self):
+        for i in self.neigbours:
+            pg = buildgrid.Storeplace()
+            if not pg.checkiffree(i):
+                b = buildgrid.PLACED[i]
+                if hasattr(b, "items"):
+                    # print("any issue")
+                    if self.items != []:
+                        # the main func
+                        # print("any issue2")
+                        i = self.items[0]
+                        if b.deposited(i):
+                            # print("any issue2")
+                            self.items.pop()
+                            # self.items.append(i)
+                        break
+                elif hasattr(b, "inputitems"):
+                    if self.items != []:
+                        # the main func
+                        # print("any issue2")
+                        i = self.items[0]
+                        self.holdtype = i
+                        if b.deposited(i):
+                            # print("any issue2")
+                            self.items.pop()
+
+        invoke(self.logic,delay=1)
 
     def intializepos(self):
         pos = (self.tile.x, self.tile.y)
@@ -125,24 +183,12 @@ class DronePortUnloader(Place):
         if not self.intial:
             self.intializepos()
             self.intial = True
+
+        self.label.enabled = self.mhover.hovered2(self)
+
         if time.time() % 0.5 < 0.9:
 
-            for i in self.neigbours:
-                pg = buildgrid.Storeplace()
-                if not pg.checkiffree(i):
-                    b = buildgrid.PLACED[i]
-                    if hasattr(b, "items"):
-                        #print("any issue")
-                        if self.items != []:
-                            # the main func
-                            #print("any issue2")
-                            i = self.items[0]
-                            if b.deposited(i):
-                                #print("any issue2")
-                                self.items.pop()
-                                #self.items.append(i)
-                            break
-            self.label.text = f"{len(self.items)}"
+            self.label.text = f"{self.holdtype}:{len(self.items)}"
 
 
 

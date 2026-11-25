@@ -4,7 +4,8 @@ from ursina import *
 from creategrid import GridMaker
 import missilesystems.radar as mr
 from alltile.tree import Tree
-from alltile.stone import Stone, Coal, Iron
+from alltile.stone import Stone, Coal, Iron, Raw_Titanium
+from items import wrench
 from items.guns.gunscript import BaseGun, GunUi
 import objplaceonmap
 import chunksystem
@@ -37,6 +38,9 @@ class createworld(Entity):
 
         self.placerstone = objplaceonmap.Placestuff(Stone,18,self.grid)
         self.placertree = objplaceonmap.Placestuff(Tree,12,self.grid)
+
+        self.placetitani = objplaceonmap.Placestuff(Raw_Titanium, 3, self.grid)
+        self.placetitani.place()
 
         self.placercoal.place()
         self.placeriron.place()
@@ -72,8 +76,7 @@ class createworld(Entity):
         self.bgui = launchb.ButtonUi()
 
         mrissile = mr.Radar(self.playerm,self.inv,self.Building)
-
-
+        self.config = wrench.Wrenchui(self.Building.builder)
 
         #inv.setif()
         #inv.closeinv()

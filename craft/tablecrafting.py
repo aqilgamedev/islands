@@ -7,7 +7,7 @@ import buildbutton as bb
 
 recipe = [
 {
-        "name":"furnace",
+        "name":'stone furnace',
         "info":" 2 stone and 1 coal -> 2 brick",
         "need":[["stone",4],
                 ["wood",1]],
@@ -21,13 +21,13 @@ recipe = [
         "outp":["foundry",1]
     },
 {
-        "name":"wall",
+        "name":"box",
         "need":[["brick",2]],
         "info":"strong protective",
         "outp":["box",20]
     },
     {
-        "name":"turret",
+        "name":"gun turret",
         "need":[["brick",2],
                 ["cast iron",2]],
         "info":"strong power",
@@ -41,40 +41,201 @@ recipe = [
         "outp":["stone miner",1]
     },
     {
-    "name":"Craftbench",
+    "name":"bench",
         "need":[["wood",2],
                 ["stone",1]],
         "info":"Craft bench",
         "outp":["bench",1]
     },
 {
-    "name":"Arc furnace",
+    "name":"arc furnace",
         "need":[["cast iron",4],
-                ["stone",10]],
-        "info":"makes steel",
+                ["coal",10]],
+        "info":"cast iron + coal",
         "outp":["arc furnace",1]
     },
     {
-        "name":"Cannon",
-        "need":[["steel",10],
+        "name":"cannon",
+        "need":[["cast iron",10],
                 ["brick",10]],
         "info":"Powerful but slow firing speed",
         "outp":["cannon",1]
-    }
+    },
+    {
+        "name":"radar",
+        "need":[["cast iron",10],
+                ["brick",10]],
+        "info":"Radar lets u spy on the enemy",
+        "outp":["radar",1]
+    },
+    {
+        "name":"rocketsilo",
+        "need":[["cast iron",40],
+                ["brick",10],
+                ["titanium ingot",20]],
+        "info":"retalitae back with missiles",
+        "outp":["rocketsilo",1]
+    },
+    {
+        "name": "alloyfurance",
+        "need": [["cast iron", 10],
+                 ["brick", 10]],
+        "info": "makes the rockets alloy",
+        "outp": ["alloyfurance", 1]
+    },
+    {
+        "name": "electrolyser",
+        "need": [["cast iron", 10],
+                 ["titanium ingot", 10]],
+        "info": "fuel maker",
+        "outp": ["electrolyser", 1]
+    },
+    {
+        "name": "Guidance",
+        "need": [["cast iron", 20],
+                 ["titanium ingot", 10],
+                 ["brick",1]],
+        "info": "war head maker",
+        "outp": ["Guidance", 1]
+    },
+    {
+        "name": "drone_loader",
+        "need": [["cast iron", 8],
+                 ["titanium ingot", 4],
+                 ],
+        "info": "drone transport loader",
+        "outp": ["drone_loader", 2]
+    },
+{
+        "name": "drone_unloader",
+        "need": [["cast iron", 8],
+                 ["titanium ingot", 4],
+                 ],
+        "info": "drone transport unloader",
+        "outp": ["drone_unloader", 2]
+    },
+    {
+        "name": "vault",
+        "need": [["cast iron", 5],
+                ],
+        "info": "stores items even when game is saved",
+        "outp": ["vault", 1]
+    },
+    {
+        "name": "electric miner",
+        "need": [["cast iron", 10],
+                ["titanium ingot",5]],
+        "info": "mines stuff with electricity",
+        "outp": ["electric miner", 1]
+    },
+    {
+        "name": "bulletrounds",
+        "need": [["cast iron", 15],
+                ["brick",5]],
+        "info": "makes bullets",
+        "outp": ["bulletrounds", 1]
+    },
+{
+        "name": "cannonrounds",
+        "need": [["cast iron", 30],
+                ["brick",10]],
+        "info": "cannon rounds maker",
+        "outp": ["cannonrounds", 1]
+    },
+{
+        "name": "steamgen",
+        "need": [["cast iron", 5],
+                ["brick",10]],
+        "info": "gen powerr",
+        "outp": ["steamgen", 1]
+    },
+
+
+
 ]
 
-recipepic =  {'furnace': "furnace.png",
+recipepic =  {
+            'stone furnace': "furnace.png",
              'foundry': "foundrymachine.png",
-             'wall': "brick",
-             'turret': "idleturretp.png",
+              "box": "brick",
+             'gun turret': "idleturretp.png",
              'stone miner': "stonedrill.png",
-             'Craftbench': "craftbench.png",
-              "Arc furnace": "Arcfurnaceoff.png",
-              "Cannon":"cannon turr idle.png"
+             'bench': "craftbench.png",
+              "arc furnace": "Arcfurnaceoff.png",
+              "cannon":"cannon turr idle.png",
+             "radar":"radarspin.png",
+             #"missilesilo":"radarspin.png",
+             "rocketsilo":"missilesystems/rocketpad/l1_silo_1.png",
+             "alloyfurance":"missilesystems/alloy furnace static.png",
+             "electrolyser":"missilesystems/electrolyser.png",
+             "Guidance":"fuel.png",
+             "drone_loader":"dronesystem/cargo loader.png",
+             "drone_unloader":"dronesystem/cargo unloader.png",
+             "vault":"dronesystem/vault.png",
+             "electric miner":"images/full mining drill.png",
+             "bulletrounds":"images/ammomakerfiles/bulletmaker.png",
+            "cannonrounds":"images/ammomakerfiles/cannonround.png",
+            "steamgen":"images/steamgen.png"
              }
 
 
+class buildui:
+    def __init__(self,x,y,amount,icon,parent):
+        self.amount = amount
+        self.r = Entity(parent=parent,position=(x, y))
+        self.my_button = Button(
+            icon=icon,  # Replace with your image (e.g., 'my_image.png')
+            color=color.white,  # Keep white so the texture isn't tinted
+            scale=(0.1, 0.1),  # Button dimensions (width, height)
+            position=(0, 0),
+            parent=self.r
+        )
 
+        # 2. Create a separate Text entity parented to the button
+
+
+
+def setipbuild(dic,pos):
+    ix = 0
+    k =0
+    k2 = 0
+    k3 = 0
+    k4 = 0
+    host = Entity(parent=camera.ui,position=pos,scale=1)
+    for i in dic:
+        if (4 > ix):
+             c = buildui((ix * -.12) + 0.1, -0.05, 10,recipepic[i],host)
+             c.my_button.on_click = dic[i]
+             ix += 1
+        elif 4>k:
+            c = buildui((k * -.12) + 0.1, 0.08, 10,recipepic[i],host)
+            c.my_button.on_click = dic[i]
+            k += 1
+        elif 4>k2:
+            c = buildui((k2 * -.12) + 0.1, -0.20, 10,recipepic[i],host)
+            c.my_button.on_click = dic[i]
+            k2 += 1
+        elif 4>k3:
+            c = buildui((k3 * -.12) + 0.1, -0.32, 10,recipepic[i],host)
+            c.my_button.on_click = dic[i]
+            k3 += 1
+        elif 4>k4:
+            c = buildui((k4 * -.12) + 0.1, -0.42, 10, recipepic[i], host)
+            c.my_button.on_click = dic[i]
+            k4 += 1
+
+    return host
+
+"""
+bt = buildui(, (ix * -.12) + 0.109444444, 10,icons[i],par)
+            bt.my_button.tooltip = Tooltip(i)
+            ix += 1
+            bt.my_button.on_click = dic[i]
+
+            #print(i)
+        else:
+            bt = buildui(, (k * -.12) + 0.109444444, 10,icons[i],par)
+            """
 
 class CraftingUi(Entity):
     def __init__(self):
@@ -83,11 +244,7 @@ class CraftingUi(Entity):
         self.create_recipe()
         self.panel = Entity(model="quad",parent=camera.ui,color=color.black66)
         self.panel.scale  = (1,.8)
-        self.table = ButtonList(self.button_dict,font='VeraMono.ttf', button_height=1.5, popup=0,
-                clear_selected_on_enable=False,
-                scale= (1,1),
-                position=(-.4, 0.31111112, 0),
-                                )
+        self.table = setipbuild(self.button_dict,(-0.1, .2, 0))
         self.prev = []
        # self.wp = WindowPanel(
             #scale=,
@@ -98,6 +255,13 @@ class CraftingUi(Entity):
         self.prevs = True
 
         super().__init__()
+
+        """
+        ButtonList(self.button_dict,font='VeraMono.ttf', button_height=1.5, popup=0,
+                clear_selected_on_enable=False,
+                scale= (1,1),
+                position=(-.4, 0.31111112, 0),
+                                )"""
 
 
 

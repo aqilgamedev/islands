@@ -2,6 +2,20 @@ from ursina import *
 import tileobject
 import ondestroydrop
 
+class Raw_Titanium(tileobject.Tile):
+    def __init__(self):
+        super().__init__(pos=(0,0,-1))
+
+        treetext =  Texture("titanium/titanium_ore.png")
+        self.tile.texture = treetext
+        #self.tile.scale = (1,1,1)
+        self.tile.collider = "box"
+        self.tile.name = "raw titanium"
+        self.nam = "raw titanium"
+        self.natural = True
+        self.whendest = ondestroydrop.Spawnitems(2,"titanium",self)
+        self.tile.add_script(self.whendest)
+
 class Stone(tileobject.Tile):
     def __init__(self):
         super().__init__(pos=(0,0,-1))

@@ -63,15 +63,24 @@ class PauseMenu(Entity):
             origin = (0, 0), position = Vec3(0.05, 0.09166667, 0),
             ignore_paused=True
         )
-        
+
         exit = Button(
-            parent = self.m,
-            texture = 'mainmenu/textures/exit.png',
-            scale = (0.1, 0.1),
-            color = color.white,
-            pressed_color = color.black,
-            origin = (0, 0), position = Vec3(-0.006333334, -0.023518517, 0),
-            ignore_paused=True
+            parent=self.m,
+            texture='textures/exit.png',
+            scale=(0.1, 0.1),
+            color=color.white,
+            pressed_color=color.black,
+            origin=(0, 0), position=Vec3(-0.06425926, -0.023518517, 0)  # (-0.006333334, -0.023518517, 0)
+        )
+
+
+        save = Button(
+            parent=self.m,
+            texture='textures/save.png',
+            scale=(0.1, 0.1),
+            color=color.white,
+            pressed_color=color.black,
+            origin=(0, 0), position=Vec3(0.05, -0.023518517, 0)  # (-0.006333334, -0.023518517, 0)
         )
         
         exit.on_click = Sequence(
@@ -84,7 +93,20 @@ class PauseMenu(Entity):
 
         )
 
+        save.on_click = Sequence(
+            Func(btaudio.play),
+            Wait(0.3),
+            Func(self.save),
+            #Wait(.5),
+            #Func(application.quit),
+            ignore_paused=True
+        )
+
     def saveandexit(self):
+        import threadpoint
+        threadpoint.save()
+
+    def save(self):
         import threadpoint
         threadpoint.save()
 

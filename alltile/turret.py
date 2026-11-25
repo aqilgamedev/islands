@@ -1,4 +1,6 @@
 from ursina import *
+from ursina.ursinastuff import invoke
+
 import playerbuilldinginputs
 import playermovement as pm
 import math
@@ -12,7 +14,7 @@ import inventory  as inv
 class Bullet(Entity):
     def __init__(self,gun):
         super().__init__()
-        self.bulle = Entity(model="quad",scale=0.2,color=color.black90,parent=self)
+        self.bulle = Entity(model="cube",scale=0.2,color=color.black90,parent=self)
         self.bulle.collider = "box"
         #self.bulle.collider = BoxCollider(self.bulle,center=(0,0,-3),size=(0.6,1))
         self.dir = dir
@@ -71,7 +73,7 @@ class turret(Place):
         #self.tile.visible_self = False
         self.tile.texture = Texture("images/turretbase (2).png")
         self.moving = Entity(model="quad",scale=(.9,0.9),parent=self.tile,color=color.white,z=-3,name="not a part",texture="images/idleturretp.png")
-        self.anim = Animation("aniamtion/properanim.gif",loop=True,autoplay=False,
+        self.anim = Animation("turretshooter",loop=True,autoplay=False,
                                   scale=(.9,0.9),z=-3,position=self.moving.position,parent=self.tile)
 
         self.movstate = Animator(
@@ -86,6 +88,8 @@ class turret(Place):
         self.parent = self.tile
         self.tile.name = "gun turret"
         self.nam = "gun turret"
+        self.gunta = []
+        self.ammostore = 20
         #coolings
         self.cooldown = time.dt
         self.timebetw_shots = 0.1
@@ -108,13 +112,14 @@ class turret(Place):
                         self.target = e
 
     def update(self):
-        mousex = int(mouse.world_point.x)
-        mousey = int(mouse.world_point.y)
-        if (mousex,mousey) == (self.tile.x,self.tile.y):
-            self.sphere.enable()
-            #print("howv")
-        else:
-            self.sphere.disable()
+        if not mouse.is_outside:
+            mousex = int(mouse.world_point.x)
+            mousey = int(mouse.world_point.y)
+            if (mousex,mousey) == (self.tile.x,self.tile.y):
+                self.sphere.enable()
+                #print("howv")
+            else:
+                self.sphere.disable()
 
         self.get_target()
 
@@ -122,7 +127,7 @@ class turret(Place):
 
 
 
-        if self.target != None:
+        if self.target != None :
             if not self.target.enabled:
                 self.target = None
                 self.firing = False
@@ -130,7 +135,10 @@ class turret(Place):
 
 
             self.firing = True
-            if self.target:
+
+            # len(self.gunta) <= 0
+
+            if self.target and len(self.gunta) > 0:
                 #self.target = None
                 #print(self.target)
                 self.moving.look_at_2d(self.target)
@@ -140,6 +148,7 @@ class turret(Place):
                 if self.cooldown  < 0:
                     self.cooldown = self.timebetw_shots
                     b = Bullet(self.moving)
+                    self.gunta.pop()
                     b.bulle.position = self.tile.position
                     b.bulle.z = -3
                     #print(b.bulle.position)
@@ -150,10 +159,10 @@ class turret(Place):
             else:
                 self.firing=False
 
-            if self.firing:
-                self.movstate.state = "shoot"
-            else:
-                self.movstate.state = "idle"
+        if self.firing:
+            self.movstate.state = "shoot"
+        else:
+            self.movstate.state = "idle"
 
 
 

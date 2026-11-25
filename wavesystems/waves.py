@@ -12,7 +12,7 @@ import random
 
 Costs = {
     "smalldude":10,
-    "buffdude":1000
+    "buffdude":100
 }
 
 

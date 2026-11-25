@@ -89,6 +89,8 @@ class Cannon(Place):
         self.sphere = Entity(model=Circle(30,radius=5, thickness=10), color=color.white10,parent=self.tile,z=-2)
         self.solid.collider = SphereCollider(self.solid,radius=5)
         self.target = None
+        self.canta = []
+        self.ammostore = 10
         #self.sphere.disable()
 
 
@@ -118,12 +120,15 @@ class Cannon(Place):
 
         self.get_target()
 
-        if  not self.target.enabled:
-            self.target = None
+
 
         if self.target != None:
+            if not self.target.enabled:
+                self.target = None
+                invoke(self.setstateidle, delay=1)
+                return
             self.firing = True
-            if self.target:
+            if self.target and len(self.gunta) > 0:
                 #self.target = None
                 #print(self.target)
                 self.moving.look_at_2d(self.target)
@@ -135,6 +140,7 @@ class Cannon(Place):
                     b = Cannonbullet(self.moving)
                     b.bulle.position = self.tile.position
                     b.bulle.z = -3
+                    self.gunta.pop()
                     #print(b.bulle.position)
                     invoke(b.die, delay=2)
                     self.movstate.state = "shoot"
@@ -142,6 +148,7 @@ class Cannon(Place):
                     #self.movstate.state = "idle"
                     #invoke(self.setstateidle,delay=3)
                     #print(self.cooldown)
+
                     self.cooldown -= time.dt
                     self.firing = False
             else:
@@ -153,7 +160,38 @@ class Cannon(Place):
 
             #else:
                 #self.movstate.state = "idle"
+"""
+            self.firing = True
 
+            # len(self.gunta) <= 0
+
+            if self.target and len(self.gunta) > 0:
+                #self.target = None
+                #print(self.target)
+                self.moving.look_at_2d(self.target)
+                self.anim.look_at_2d(self.target)
+
+                #if time.thread_time() - self.coolc> self.hitcool:
+                if self.cooldown  < 0:
+                    self.cooldown = self.timebetw_shots
+                    b = Bullet(self.moving)
+                    #self.gunta.pop() remove later
+                    b.bulle.position = self.tile.position
+                    b.bulle.z = -3
+                    #print(b.bulle.position)
+                    invoke(b.die, delay=2)
+                else:
+                    #print(self.cooldown)
+                    self.cooldown -= time.dt
+            else:
+                self.firing=False
+
+        if self.firing:
+            self.movstate.state = "shoot"
+        else:
+            self.movstate.state = "idle"
+
+"""
 
 
 

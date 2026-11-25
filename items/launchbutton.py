@@ -35,7 +35,6 @@ class Remote(Entity):
 
     def input(self,key):
         if key == "space":
-
             if self.active:
                 print("spacing")
                 for r in rs.Rockets:

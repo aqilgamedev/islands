@@ -19,7 +19,7 @@ class StoneFurnace(Place):
         #self.tile.color = color.green
         self.furnanim = {
             "idle": self.tile,
-            "on":Animation("aniamtion/burning_furnace.gif",autoplay=False,loop=True,scale=1,parent=self.tile,z=-4),
+            "on":Animation("stonefurnace",autoplay=False,loop=True,scale=1,parent=self.tile,z=-4),
         }
         #self.wp = WindowPanel(content=())
         #print(self.furnanim["on"].position,self.furnanim["idle"].position)
@@ -105,7 +105,7 @@ class Foundry(Place):
         #self.tile.color = color.green
         self.furnanim = {
             "idle": self.tile,
-            "on":Animation("aniamtion/foudryanim.gif",autoplay=False,loop=True,scale=1,parent=self.tile,z=-4),
+            "on":Animation("foundryanim",autoplay=False,loop=True,scale=1,parent=self.tile,z=-4),
         }
         #print(self.furnanim["on"].position,self.furnanim["idle"].position)
         self.furnanim["on"].disable()
@@ -171,21 +171,24 @@ class Foundry(Place):
             if held_keys["left mouse"] and self.cooking != True:
                 self.nowcooking()
 
-
+#"titanium ingot":0,
+#    "raw titanium":0
 
 class Arcfurnace(Place):
     def __init__(self):
         super().__init__()
         self.factory = True
         self.recipe = {
-            "inp":[["cast iron",4],
+            "inp":[["raw titanium",6],
                    ["coal",2]],
-            "outp":["steel",2]
+            "outp":["titanium ingot",2]
         }
 
         self.tile.texture = Texture("aniamtion/Arcfurnaceoff.png")
         #self.tile.scale = 1.2,1.2,
         self.tile.orgin = .5,.5
+        self.tile.powergen = True
+        self.tile.pactive = False
         #self.tile.color = color.green
         self.furnanim = {
             "idle": self.tile,
@@ -193,6 +196,7 @@ class Arcfurnace(Place):
         }
         #print(self.furnanim["on"].position,self.furnanim["idle"].position)
         self.furnanim["on"].disable()
+        self.furnanim["idle"].enable()
         #self.tile.scale = (1,0.5,0.1)
         self.tile.name = "arc furnace"
         self.nam = "arc furnace"
@@ -200,7 +204,7 @@ class Arcfurnace(Place):
         self.natural = False
         self.smeltime = 6
         self.cooking = False
-        self.furnanim["idle"].enable()
+
         self.text = Text("Not Enought",color= color.red,parent=self.tile)
         self.text.position= position=world_position_to_screen_position(Vec2(self.tile.x,self.tile.y))
         self.text.y += 0.2
@@ -252,7 +256,9 @@ class Arcfurnace(Place):
         hoverd = self.builg.hovered2(self)
         if hoverd and self.active:
             #print("hovered me")
-            if held_keys["left mouse"] and self.cooking != True:
+            #print("check 1",self.tile.pactive)
+            if held_keys["left mouse"] and self.cooking != True and self.tile.pactive:
+                #print("check 2")
                 self.nowcooking()
 
 """

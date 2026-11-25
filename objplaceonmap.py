@@ -3,6 +3,9 @@ from buildgrid import Storeplace
 from ursina import *
 import random
 
+
+
+
 class Placestuff:
     def __init__(self,obj,amounttoplace,gridmaker):
         self.obj = obj

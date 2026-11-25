@@ -8,10 +8,11 @@ class Trail(Entity):
 
         super().__init__(model='quad',
             texture="circle",  # Use a circular texture if you have one, or just 'quad'
-            scale=random.uniform(0.3, 0.6),
-            position=(pos[0],pos[1] - 0.4, 5),
+            scale=random.uniform(1, 2),
+            position=(pos[0],pos[1] - 0.8, .5),
             color= random.choice([color.gray, color.white, color.light_gray]),
-            eternal=False,)
+            eternal=False,
+            )
         self.pos = pos
         self.trail_particles = []
 

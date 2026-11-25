@@ -130,9 +130,12 @@ class RocketSilo(Place):
         if allset:
             self.Launchrocket()
             print(self.targetpos)
-            head = warhead.Warhead(self.targetpos)
-            invoke(head.explode,delay=8)
+            #invoke(head.explode,delay=8)
+            invoke(self.summonwarhead,delay=5)
             #self.make_explosion(self.targetpos)
+
+    def summonwarhead(self):
+        warhead.Warhead(self.targetpos)
 
     def intializechecker(self):
         self.rpos = (int(self.tile.x),int(self.tile.y))

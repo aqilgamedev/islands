@@ -1,9 +1,15 @@
 from ursina import *
+
+import inventory as inv
+
+import buildgrid
 from placeobj import Place
 
 class Vault(Place):
     def __init__(self):
         super().__init__()
+
+        self.mhover = buildgrid.hoverch()
 
         #self.tile.texture = Texture("dronesystem/cargo loader.png")
         self.tile.texture = "dronesystem/vault.png"
@@ -18,10 +24,10 @@ class Vault(Place):
         self.label = Text(
             text=f"{self.items}",
             parent=self.tile,
-            position=(0, 0, 0),
+            position=(0, .8),
             scale=10,
             billboard=True,
-            color=color.black
+            color=color.white
         )
 
     def register(self,pos):
@@ -39,6 +45,8 @@ class Vault(Place):
 
 
     def take(self,pos):
+        #print("info wrks yea",pos)
+        #print_on_screen(self.listc)
         self.patners[pos] =False
         if pos != self.listc[-1]:
             self.patners[self.listc[self.listc.index(pos) + 1]] = True
@@ -47,7 +55,21 @@ class Vault(Place):
         #print(self.patners)
         return self.items.pop()
     def update(self):
-        self.label.text = f"{len(self.items)}"
+        self.label.enabled = self.mhover.hovered2(self)
+        if self.mhover.hovered2(self):
+            if held_keys["left mouse"]:
+                if self.items != []:
+                    it = self.items.pop()
+
+                    inv.ITEMS[it] += 1
+            elif held_keys["left mouse"] and held_keys["shift"]:
+                if len(self.items) > 10:
+                    for i in range(10):
+                        it = self.items.pop()
+                        inv.ITEMS[it] += 1
+
+
+        self.label.text = f"{self.itemtype}:{len(self.items)}"
         """
         for i in self.patners:
             if i in self.listc:

@@ -1,18 +1,21 @@
 from ursina import *
 import buildgrid
 import random
-from alltile.stone import Stone,Coal,Iron
+from alltile.stone import Stone, Coal, Iron, Raw_Titanium
+
 Nodes = {}
 #pos:type
 coal =  [Texture("veins/stone/stonevein (7).png"),Texture("veins/stone/stonevein (5).png")]
 iron = [Texture("veins/iron/ironvein (3).png"),Texture("veins/iron/ironvein (5).png")]
 stone = [Texture("veins/coal/coalvein (7).png"),Texture("veins/coal/coalvein (6).png")]
+raw_titanium = [Texture("veins/titanium/titanium_0.png"),Texture("veins/titanium/titanium_3.png")]
 nodetexture ={
     "coal":coal,
     "iron":iron,
-    "stone":stone
+    "stone":stone,
+    "raw titanium":raw_titanium,
 }
-r = ["stone","coal","iron"]
+r = ["stone","coal","iron","raw titanium"]
 xy = [-1,0,1]
 class ResourceNode:
     def __init__(self):
