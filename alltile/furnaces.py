@@ -257,9 +257,12 @@ class Arcfurnace(Place):
         if hoverd and self.active:
             #print("hovered me")
             #print("check 1",self.tile.pactive)
-            if held_keys["left mouse"] and self.cooking != True and self.tile.pactive:
+            if held_keys["left mouse"] and self.cooking != True:
                 #print("check 2")
-                self.nowcooking()
+                #print("check 1 sucess")
+                if self.tile.pactive:
+                    #print("check for power")
+                    self.nowcooking()
 
 """
 class Arcfurnace(Foundry):

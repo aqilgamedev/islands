@@ -70,10 +70,11 @@ class Radarblock(Place):
                     if mouse.left:
                         if self.silo:
                             self.targetpos = gridpos
-                            self.silo.targetpos = gridpos
+
                             print("radar in")
                             m = Entity(model="quad",position=gridpos,texture="images/marker.png",scale=2,z=-5)
-                            destroy(m,delay=20)
+                            self.silo.target = m
+                            #destroy(m,delay=20)
             else:
                 self.marker.enabled = False
 

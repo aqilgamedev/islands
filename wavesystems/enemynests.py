@@ -27,7 +27,7 @@ class TNests(Entity):
         super().__init__(model="quad")
         self.posi = pos
         self.position = pos
-        self.z = -4
+        self.z = -5
         self.health = 100
         self.texture = "images/nest.png"
         self.scale = 3
@@ -56,6 +56,7 @@ class EnemyNests(Entity):
         self.model = "quad"
         self.islands = islands
         self.usableplaces = {}
+
         for isl in self.islands:
             posit = self.islands[isl].gridpos
             #print(posit)

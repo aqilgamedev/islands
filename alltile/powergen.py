@@ -36,9 +36,12 @@ class Steamgen(Place):
 
         self.solid = Entity(parent=self.tile, z=-3, name="not a part",
                             color=color.white, scale=1)
-        self.sphere = Entity(model=Circle(30, radius=3.5, thickness=10),
+        self.sphere = Entity(model=Circle(30, radius=4.5, thickness=10),
                              color=color.white10, parent=self.tile, z=-2)
-        self.solid.collider = SphereCollider(self.solid, radius=4)
+        self.solid.collider = SphereCollider(self.solid, radius=5.5)
+
+        self.last_target_check = 0
+        self.target_check_interval = 1
 
     def intializepos(self):
         self.pos = (self.tile.x, self.tile.y)
@@ -60,22 +63,17 @@ class Steamgen(Place):
         if hit.hit:
             # print(hit.entities)
             for e in hit.entities:
-
-                #rm = buildgrid.Storeplace()
-                #if rm.checkiffree(e.position):
-                    #continue
-                #rl = buildgrid.PLACED[e.position]
-
-                #print(e.name)
-
+                if e.name == "electrolyser":
+                    print(e.name,"help the elctrolyuser")
                 if hasattr(e,"powergen"):
                     #print("a user of power")
-                    if not e in self.blocksinrange:
-
-                        if e.powergen:
-                            print("a user of power")
+                    if e.powergen:
+                        if not e in self.blocksinrange:
+                           # print("a user of power")
                             self.blocksinrange.append(e)
+                            #print(e.name,"see is there is elcetrolyser")
                 # print(silo_hmm.name)
+        #self.state = "using"
 
     def poweroff(self):
 
@@ -86,9 +84,10 @@ class Steamgen(Place):
             for i in self.blocksinrange:
                 i.pactive = False
         else:
-            print(self.inputitems)
-            self.inputitems.pop()
-            print("pls work")
+           # print(self.inputitems)
+            #print(self.inputitems)
+            #self.inputitems.pop()
+            #print("pls work")
             self.poweron()
 
 
@@ -97,6 +96,7 @@ class Steamgen(Place):
         self.inputitems.pop()
         for i in self.blocksinrange:
             i.pactive = True
+        self.indi.color = color.green
         invoke(self.poweroff,delay=self.activetime)
 
     def specialcook(self):
@@ -104,28 +104,34 @@ class Steamgen(Place):
         if inv.ITEMS[self.resneed] -1 >= 0:
             check = True
             inv.ITEMS[self.resneed] -= 1
-        else:
-            check = False
-
-        if check:
             self.inputitems.append(self.resneed)
-            #self.genactive = True
-            #true funcs start
+            # self.genactive = True
+            # true funcs start
             self.indi.color = color.green
             self.state = "using"
+
+
 
             #print("maual activation")
 
 
     def update(self):
-        if not self.intial:
-            self.intializepos()
+        #if not self.intial:
+         #   self.intializepos()
+         #   self.intial = True
 
-        if self.genactive:
+        current_time = time.time()
+        if current_time - self.last_target_check >= self.target_check_interval:
             self.checker()
-        else:
+            self.last_target_check = current_time
+
+
+
+        if self.state == "receieve":
             hoverd = self.builg.hovered2(self)
             if hoverd:
+                #print("hovered powereee")
+                #print_warning(self.blocksinrange)
                 if held_keys["left mouse"]:
                     self.specialcook()
 
@@ -143,9 +149,10 @@ class Steamgen(Place):
                 self.sphere.disable()
 
 
+
         if self.state == "using" and not self.genactive:
             self.poweron()
-            print("started makeing power")
+            #print("started makeing power")
 
 
 
@@ -153,14 +160,17 @@ class Steamgen(Place):
         # print("yea u here",self.state)
         # inv[0] in self.inputitems
         # print("alloy dep")
-        if True:
+        if self.state ==  "receieve":
+
             # print("cond1",inv[0])
             if  inv != self.resneed:
                 return
             elif len(self.inputitems) <= self.maxitem:
                 # print("??",self.inputitems[inv])
-
+                #print("ye is id 0?",self.inputitems,self.genactive)
                 # print(len(inv) + len(self.items) <= self.maxitem)
                 self.inputitems.append(inv)
-                self.indi.color = color.green
+                #self.indi.color = color.green
                 self.state = "using"
+                #self.poweron()
+                return True

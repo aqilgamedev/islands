@@ -1,9 +1,5 @@
 from ursina import *
 
-#app = Ursina(development_mode = False)
-
-
-
 
 back = Texture('mainmenu/textures/bg1.png')
 

@@ -10,9 +10,9 @@ import savestuff
 #threading is a process of doing a job at the back of main loop
 
 World = None
-
+gmain = None
 def load():
-    global World
+    global World,gmain
     enmislands = {}
     with open("data.json","r") as wrie:
         lis = json.load(wrie)
@@ -31,12 +31,19 @@ def load():
 
 
 
-            if pos == (0,0):
 
+            if pos == (0,0):
+                #make the stuff for centre isalnd
                 import loadworld
                 World = loadworld.LoadWorld(g)
+                gmain = g
                 #World = createworldmain.createworld(g)
                 print("succes")
+                sidpos = [(1,1),(-1,-1),(-1,1),(1,-1)]
+                for i in sidpos:
+                    sidemesh = Entity(model="quad",color=color.blue,collider="box",scale=100,origin=(-0.5, -0.5))
+                    sidemesh.position = (i[0]*100,i[1]*100)
+
 
             """else:
                 enmislands[pos] = g

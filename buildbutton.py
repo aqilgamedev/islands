@@ -23,15 +23,20 @@ blocks = {
         "vault": 0,
          "bulletrounds":0,
         "steamgen":0,
+        "cannonrounds":0
 
 
 
 }
 
+def adds(key,am):
+    global blocks
+    blocks[key] += am
+
 def blocksload(data):
     global blocks
     blocks = data
-    print(data)
+    #print(data)
 
 icons = {    'stone furnace': "furnace.png",
              'foundry': "foundrymachine.png",

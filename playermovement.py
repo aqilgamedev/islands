@@ -6,6 +6,13 @@ from ursina.prefabs.health_bar import HealthBar
 
 from buildgrid import Storeplace
 from tileobject import Tile
+import deathstuff.deathscreen as ds
+
+DIRS = (("w", "up"), ("s", "down"), ("d", "right"), ("a", "left"))
+IDLE_STATE = {"up": "idleb", "down": "idlef", "right": "idler", "left": "idlel"}
+
+
+
 
 
 class player(Entity):
@@ -13,6 +20,7 @@ class player(Entity):
         self.gridbict = grid.gridpos
         self.speed = 0.1
         self.tile = Entity(model="quad",color=color.brown,position=(21.958902, 30.367857,-3))
+        self.tile.mainh = self
         super().__init__(parent=self.tile)
         self.tile.position.z = -3
         self.tile.health = 100
@@ -22,8 +30,9 @@ class player(Entity):
         self.tile.scale = (0.5, 0.5)
         self.tile.visible_self = False
         self.dead = False
-
+        self.deathscreen = ds.Deaths(self)
         self.movings = Entity(parent=self.tile,scale=(.5,.5))
+        self.tries = 9
         self.animations = Animator(
             animations={
                 "walkfront":Animation("walkfr",loop=True,parent=self.movings,autoplay=False),
@@ -99,126 +108,66 @@ class player(Entity):
 
         self.animations.state = "walkleft"
 
+    def deathscre(self):
+        self.deathscreen.tre.enable()
 
+
+    def restore(self):
+        if self.tries > 0:
+            self.tile.health = 100
+            self.dead = False
+            self.idleanim.state = "idlef"
+            self.deathscreen.tre.disable()
+            self.health.value = self.tile.health
+            self.tries -= 1
+        else:
+            application.quit()
 
     def update(self):
-        camera.position = (self.tile.position.x, self.tile.position.y, -20)
-        if self.tile.health <=0:
+        camera.position = (self.tile.x, self.tile.y, -20)
+
+        if self.tile.health <= 0 and not self.dead:
             self.idles.enable()
             self.idleanim.state = "dead"
-
             self.movings.disable()
             self.dead = True
+            invoke(self.deathscre,delay=2)
 
+        if self.dead:
+            self.moving = False
+            self._was_moving = None  # force a refresh if you respawn
+            return
 
-        hit_info = self.tile.intersects()
-        #print(self.tile.z)
-        if hit_info.entity != None:
-            if (hasattr(hit_info.entity,"layer")):
-                if hit_info.entity.layer == "enemy":
-                    pass
-            #print(hit_info.entity.name)
-        hittup = raycast(self.tile.position,self.tile.up,1,ignore=[self.tile])
-        hittdown = raycast(self.tile.position, self.tile.down, 1, ignore=[self.tile])
-        hittright = raycast(self.tile.position, self.tile.right, 1, ignore=[self.tile])
-        hittleft = raycast(self.tile.position, self.tile.left, 1, ignore=[self.tile])
-        #up
-        if hittup.hit and held_keys["w"] and self.dead != True:
-            if hittup.entity.name == "not a part":
-                #self.tile.y += held_keys["w"] *4 *time.dt
-                #self.tile.y += held_keys["w"] * 4 * time.dt
-                if held_keys["w"]:
-                    self.dir = "up"
-                    self.moving = True
-            else:
-                pass
-        else:
-            if held_keys["w"]:
-                self.dir = "up"
-                self.moving = True
-            #self.tile.y += held_keys["w"] * 4 * time.dt
-            #print(self.dir)
-            #self.tile.y += held_keys["w"] * 4 * time.dt
-
-
-        #down
-        if hittdown.hit and held_keys["s"]  and self.dead != True:
-            if hittdown.entity.name == "not a part":
-                #self.tile.y -= held_keys["s"] *4 *time.dt
-                if held_keys["s"]:
-                    self.dir = "down"
-                    self.moving = True
-            else:
-                pass
-        else:
-            if held_keys["s"]:
-                self.dir = "down"
-                self.moving = True
-            #self.tile.y -= held_keys["s"] * 4 * time.dt
-
-        ##RIGHT##
-
-        if hittright.hit:
-            if hittright.entity.name == "not a part":
-                #self.tile.x += held_keys["d"] *4 *time.dt
-                if held_keys["d"]:
-                    self.dir = "right"
-                    self.moving = True
-
-        else:
-            #self.tile.x += held_keys["d"] * 4 * time.dt
-            if held_keys["d"]:
-                self.dir = "right"
-                self.moving = True
-
-        ##LEFT##
-        if hittleft.hit:
-            if hittleft.entity.name == "not a part":
-                #self.tile.x -= held_keys["a"] * 4 * time.dt
-                if held_keys["a"]:
-                    self.dir = "left"
-                    self.moving = True
-
-
-        else:
-            if held_keys["a"]:
-                self.dir = "left"
-                self.moving = True
-            #self.tile.x -= held_keys["a"] * 4 * time.dt
-
-        #if True:
-        #print(self.dir)
-        if self.dead != True:
-            if self.moving:
-                self.idles.disable()
-                self.movings.enable()
-                if self.dir == "up":
-                    self.moveup()
-                    #self.tile.y += held_keys["w"] * 4 * time.dt
-                elif self.dir == "down":
-                    self.movedown()
-                if self.dir == "right":
-                    self.moveright()
-                elif self.dir == "left":
-                    self.moveleft()
-
-            else:
-                #print("stopd")
-                self.idles.enable()
-                self.movings.disable()
-                if self.dir == "up":
-                    self.idleanim.state = "idleb"
-                elif self.dir == "down":
-                    self.idleanim.state = "idlef"
-                elif self.dir == "right":
-                    self.idleanim.state = "idler"
-                else:
-                    self.idleanim.state = "idlel"
-
-
-
-
+        # only raycast in directions the player is actually pressing
         self.moving = False
+        for key, direction in DIRS:
+            if not held_keys[key]:
+                continue
+            hit = raycast(self.tile.position, getattr(self.tile, direction),
+                          1, ignore=[self.tile])
+            if not hit.hit or hit.entity.name == "not a part":
+                self.dir = direction
+                self.moving = True
+
+        # only toggle the animations when the state changes
+        if self.moving != getattr(self, "_was_moving", None):
+            self._was_moving = self.moving
+            self.idles.enabled = not self.moving
+            self.movings.enabled = self.moving
+
+        if self.moving:
+            if self.dir == "up":
+                self.moveup()
+            elif self.dir == "down":
+                self.movedown()
+            elif self.dir == "right":
+                self.moveright()
+            elif self.dir == "left":
+                self.moveleft()
+        else:
+            state = IDLE_STATE.get(self.dir, "idlel")
+            if self.idleanim.state != state:
+                self.idleanim.state = state
 
         #self.tile.position = self.tile.forward* held_keys["j"] * 2 * time.dt
 

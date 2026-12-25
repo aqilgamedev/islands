@@ -2,7 +2,7 @@ from ursina import *
 
 import buildgrid
 from placeobj import Place
-
+import deathstuff.deathscreen as dm
 
 #--Drone Loader--#
 class DronePortLoader(Place):
@@ -23,6 +23,7 @@ class DronePortLoader(Place):
         self.intial = False
         self.holdtype = ""
 
+        self.indit = Entity(model="cube", scale=1.2, parent=self.tile)
 
 
 
@@ -39,37 +40,43 @@ class DronePortLoader(Place):
         invoke(self.heavylogic, delay=1)
 
     def heavylogic(self):
+        if dm.pauseall:
+            print("ur job")
+            return
+
         for i in self.neigbours:
             # print(PLACED)
             # print(i)
             pg = buildgrid.Storeplace()
 
+
             if not pg.checkiffree(i):
                 b = buildgrid.PLACED[i]
-                if hasattr(b, "patners"):
-                    # print("no vault")
-                    # print_on_screen("vault active wrks ")
-                    if self.tile.position in b.patners:
-                        if b.patners[self.tile.position]:
-                            if self.holdtype == "":
-                                if b.items != []:
-                                    self.holdtype = b.items[0]
-                            if len(b.items) > 0 and len(self.items) <= self.max_storage:
-                                it = b.take(self.tile.position)
-                                # print_on_screen(it)
-                                self.items.append(it)
-                            elif len(self.items) >= self.max_storage:
-                                b.imfullsry(self.tile.position)
-                    else:
-                        b.register(self.tile.position)
-                        # print("??")
-                elif hasattr(b, "items"):
+                if not b.nam in ["drone_loader","drone_unloader"]:
+                    if hasattr(b, "patners"):
+                        # print("no vault")
+                        # print_on_screen("vault active wrks ")
+                        if self.tile.position in b.patners:
+                            if b.patners[self.tile.position]:
+                                if self.holdtype == "":
+                                    if b.items != []:
+                                        self.holdtype = b.items[0]
+                                if len(b.items) > 0 and len(self.items) <= self.max_storage:
+                                    it = b.take(self.tile.position)
+                                    # print_on_screen(it)
+                                    self.items.append(it)
+                                elif len(self.items) >= self.max_storage:
+                                    b.imfullsry(self.tile.position)
+                        else:
+                            b.register(self.tile.position)
+                            # print("??")
+                    elif hasattr(b, "items"):
 
-                    if len(b.items) > 0 and len(self.items) < self.max_storage:
-                        if self.holdtype == "":
-                            self.holdtype = b.items[0]
-                        it = b.items.pop()
-                        self.items.append(it)
+                        if len(b.items) > 0 and len(self.items) < self.max_storage:
+                            if self.holdtype == "":
+                                self.holdtype = b.items[0]
+                            it = b.items.pop()
+                            self.items.append(it)
                         # print("yep")
         invoke(self.heavylogic,delay=1)
     def intializepos(self):
@@ -85,6 +92,7 @@ class DronePortLoader(Place):
         print(self.neibours)
 
     def update(self):
+
         if not self.intial:
             self.intializepos()
             self.intial = True
@@ -93,12 +101,14 @@ class DronePortLoader(Place):
         if self.items == []:
             self.holdtype = ""
 
-        self.label.enabled = self.mhover.hovered2(self)
+        see = self.mhover.hovered2(self)
+        self.label.enabled = see
+        self.indit.enabled = see
 
 
 
 
-        if time.time() % 0.5 < 0.9:
+        if see:
 
             self.label.text = f"{self.holdtype}:{len(self.items)}"
 
@@ -115,6 +125,7 @@ class DronePortUnloader(Place):
         self.nam = "drone_unloader"
         self.natural = False
 
+        self.indit = Entity(model="cube",scale=1.2,parent=self.tile)
 
         self.mhover = buildgrid.hoverch()
 
@@ -140,30 +151,35 @@ class DronePortUnloader(Place):
         invoke(self.logic, delay=1)
 
     def logic(self):
+        if dm.pauseall:
+            return
         for i in self.neigbours:
             pg = buildgrid.Storeplace()
             if not pg.checkiffree(i):
                 b = buildgrid.PLACED[i]
-                if hasattr(b, "items"):
-                    # print("any issue")
-                    if self.items != []:
-                        # the main func
-                        # print("any issue2")
-                        i = self.items[0]
-                        if b.deposited(i):
+                if not b.nam in ["drone_loader", "drone_unloader"]:
+                    if hasattr(b, "items"):
+                        # print("any issue")
+                        if self.items != []:
+                            # the main func
                             # print("any issue2")
-                            self.items.pop()
-                            # self.items.append(i)
-                        break
-                elif hasattr(b, "inputitems"):
-                    if self.items != []:
-                        # the main func
-                        # print("any issue2")
-                        i = self.items[0]
-                        self.holdtype = i
-                        if b.deposited(i):
+                            i = self.items[0]
+                            self.holdtype = i
+                            if b.deposited(i):
+                                # print("any issue2")
+
+                                self.items.pop()
+                                # self.items.append(i)
+                            break
+                    elif hasattr(b, "inputitems"):
+                        if self.items != []:
+                            # the main func
                             # print("any issue2")
-                            self.items.pop()
+                            il = self.items[0]
+                            self.holdtype = il
+                            if b.deposited(il):
+                                # print("any issue2")
+                                self.items.pop()
 
         invoke(self.logic,delay=1)
 
@@ -184,9 +200,11 @@ class DronePortUnloader(Place):
             self.intializepos()
             self.intial = True
 
-        self.label.enabled = self.mhover.hovered2(self)
+        see = self.mhover.hovered2(self)
+        self.label.enabled = see
+        self.indit.enabled = see
 
-        if time.time() % 0.5 < 0.9:
+        if see:
 
             self.label.text = f"{self.holdtype}:{len(self.items)}"
 
@@ -227,15 +245,12 @@ class TransportDrone(Entity):
 
         elif self.state == 'LOADING':
             if len(self.source.items) >= self.capacity:
-                #take_amount = min(self.capacity - self.inventory, self.source.items)
-                for i in range(self.capacity):
-                    if len(self.source.items) > 0:
-                        t = self.source.items.pop()
-                        self.inventory.append(t)
+                # Efficiently pop items up to capacity
+                for _ in range(self.capacity):
+                    if self.source.items:
+                        self.inventory.append(self.source.items.pop())
 
-                #self.source.update_label()
                 self.color = color.gold
-
                 self.state = 'FLYING_TO_TARGET'
 
         elif self.state == 'FLYING_TO_TARGET':
@@ -243,20 +258,19 @@ class TransportDrone(Entity):
 
         elif self.state == 'UNLOADING':
             if len(self.target.items) + len(self.inventory) < self.target.max_storage:
-                while self.inventory != []:
-                    i = self.inventory.pop()
-                    self.target.items.append(i)
-                #space_available = self.target.max_storage - self.target.items
-                #drop_amount = min(self.inventory, space_available)
-                #self.target.items += drop_amount
-                #self.inventory -= drop_amount
-                #self.target.update_label()
+                # Fast bulk transfer using C-optimized extend and clear
+                self.target.items.extend(self.inventory)
+                self.target.holdtype = self.inventory[0]
+                self.inventory.clear()
+
                 self.color = color.yellow
                 self.state = 'FLYING_TO_SOURCE'
 
     def move_towards_target(self, destination, next_state):
-        direction = (destination - self.position)
-        if direction.length() < 0.2:
+        direction = destination - self.position
+
+        # Use length_squared (< 0.2 * 0.2) to avoid expensive square root calculations every frame
+        if direction.length_squared() < 0.04:
             self.state = next_state
         else:
             self.position += direction.normalized() * self.speed * time.dt

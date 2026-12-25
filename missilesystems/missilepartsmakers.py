@@ -355,12 +355,12 @@ class FuelMaker(Place):
         self.side = []
         self.intial = False
         self.tile.orgin = .5, .5
-        self.tile.position = (self.tile.position.x,self.tile.position.y,-10)
+        #self.tile.position = (self.tile.position.x,self.tile.position.y,-3)
         self.tile.texture = "electrolyser.png"
         self.tile.scale = (2.5,2)
-
-        self.tile.powergen = False
-        self.tile.pactive = False
+        self.parent = self.tile
+        self.tile.powergen = True
+        self.tile.pactive = True
 
     def intializepos(self):
         self.pos =  (self.tile.x,self.tile.y)
@@ -380,17 +380,17 @@ class FuelMaker(Place):
     def update(self):
         if not self.intial:
             self.intializepos()
-        if not self.tile.pactive:
-            return
-        for p in self.side:
-            pg = buildgrid.Storeplace()
-            if not pg.checkiffree(p):
-                silo_hmm =  buildgrid.PLACED[p]
-                #print(silo_hmm.name)
-                if isinstance(silo_hmm,rocketsilo.RocketSilo):
-                    self.silo = silo_hmm
-                    if not self.item_makes in self.silo.parts:
-                        self.silo.parts.append(self.item_makes)
+        if self.tile.pactive:
+
+            for p in self.side:
+                pg = buildgrid.Storeplace()
+                if not pg.checkiffree(p):
+                    silo_hmm =  buildgrid.PLACED[p]
+                    #print(silo_hmm.name)
+                    if isinstance(silo_hmm,rocketsilo.RocketSilo):
+                        self.silo = silo_hmm
+                        if not self.item_makes in self.silo.parts:
+                            self.silo.parts.append(self.item_makes)
 
 
 

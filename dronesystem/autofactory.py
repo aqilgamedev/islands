@@ -10,6 +10,10 @@ class AutoCrafter(Entity):
     def __init__(self,factory):
         super().__init__()
 
+        if not hasattr(factory,"recipe"):
+            destroy(self)
+            return
+
         self.fac = factory
         self.fac.active = False
         self.parent = self.fac.tile
@@ -17,6 +21,7 @@ class AutoCrafter(Entity):
         self.factory = True
         self.nam = self.fac.nam
         self.name = f"a{self.fac.tile.name}"
+        self.parent = self.fac.tile
         self.inputitems = {}
         self.position = self.fac.position
         self.position.z = -4
@@ -59,7 +64,7 @@ class AutoCrafter(Entity):
         self.tile.pactive = False
 
         if hasattr(self.fac.tile,"powergen"):
-            self.tile.powergen = True
+            self.tile.powergen = self.fac.tile.powergen
 
 
     def deposited(self,inv):
@@ -67,6 +72,7 @@ class AutoCrafter(Entity):
         #inv[0] in self.inputitems
         if self.tile.powergen:
             if not self.tile.pactive:
+                print("why active",self.tile.powergen)
                 return
         if self.state =="receieve":
             #print("cond1",inv[0])

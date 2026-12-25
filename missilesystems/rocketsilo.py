@@ -1,6 +1,6 @@
-import missilesystems.rocketproper as rocketproper
-from ursina import *
 
+from ursina import *
+from missilesystems.better_roceket import rocketw
 import missilesystems.launchpad as launchpad
 from ursina import *
 
@@ -81,10 +81,12 @@ class RocketSilo(Place):
         self.parent = self.tile
         self.tile.visible_self = False
         self.ready = True
-        self.rocket = rocketproper.Missile()
+        self.rocket = rocketw()
+        self.rocket.b.position = self.tile.position
+        self.rocket.b.z = -3.5
         self.silo = launchpad.Silo()
         self.silo.parent = self
-        self.targetpos = None
+        self.target = None
         #self.rocket.b.parent = self
 
         self.tile.name = "rocketsilo"
@@ -128,14 +130,21 @@ class RocketSilo(Place):
                 break
 
         if allset:
-            self.Launchrocket()
-            print(self.targetpos)
+            if self.target:
+                print(self.target.position)
+                self.rocket.setarget(self.target)
+                self.Launchrocket()
+                self.parts = []
+
+            else:
+                self.parts = []
+
             #invoke(head.explode,delay=8)
-            invoke(self.summonwarhead,delay=5)
+            #invoke(self.summonwarhead,delay=5)
             #self.make_explosion(self.targetpos)
 
     def summonwarhead(self):
-        warhead.Warhead(self.targetpos)
+        warhead.Warhead(self.target)
 
     def intializechecker(self):
         self.rpos = (int(self.tile.x),int(self.tile.y))
@@ -145,6 +154,7 @@ class RocketSilo(Place):
             obpos = (self.tile.x + (x * 2), self.tile.y)
             c = Checkers(obpos, chpos,self)
             c.square.parent = self.tile
+
             self.checkers.append(c)
 
         for x in d:
@@ -161,16 +171,21 @@ class RocketSilo(Place):
             self.intializechecker()
 
     def newrocket(self):
-        self.rocket = rocketproper.Missile()
+        self.rocket = rocketw()
+        self.rocket.b.position = self.tile.position
+        #self.rocket.b.y = -2
+        self.rocket.b.z = -3.5
         print("ready")
         self.ready = True
 
     def Launchrocket(self):
         if self.ready:
         #print(m)
-            self.rocket.b.position = self.tile.position
             #self.rocket.b.z = -5
             self.silo.opendoor()
+            self.rocket.b.position = self.tile.position
+
+
             invoke(self.rocket.launchit,delay=2)
             invoke(self.silo.closedoor,delay=4)
             invoke(self.newrocket,delay=10)

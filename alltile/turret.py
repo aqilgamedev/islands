@@ -89,14 +89,17 @@ class turret(Place):
         self.tile.name = "gun turret"
         self.nam = "gun turret"
         self.gunta = []
-        self.ammostore = 20
+        self.ammostore = 80
         #coolings
         self.cooldown = time.dt
         self.timebetw_shots = 0.1
 
+        self.last_target_check = 0
+        self.target_check_interval = 0.2
+
         self.natural = False
-        self.sphere = Entity(model=Circle(30,radius=3.5, thickness=10), color=color.white10,parent=self.tile,z=-2)
-        self.solid.collider = SphereCollider(self.solid,radius=4)
+        self.sphere = Entity(model=Circle(30,radius=4.5, thickness=10), color=color.white10,parent=self.tile,z=-2)
+        self.solid.collider = SphereCollider(self.solid,radius=5)
         self.target = None
         #self.sphere.disable()
 
@@ -121,19 +124,19 @@ class turret(Place):
             else:
                 self.sphere.disable()
 
-        self.get_target()
+        #self.get_target()
 
-
-
-
+        # Throttled target searching to save CPU cycles
+        current_time = time.time()
+        if current_time - self.last_target_check >= self.target_check_interval:
+            self.get_target()
+            self.last_target_check = current_time
 
         if self.target != None :
             if not self.target.enabled:
                 self.target = None
                 self.firing = False
                 return
-
-
             self.firing = True
 
             # len(self.gunta) <= 0

@@ -29,9 +29,9 @@ class WaveUI(Entity):
         #self.spawn.spawnpointsetter()
         self.wave = Text(text=f"Wave{CURRENTwave}",y=0.38,)
         self.Timefornextwave = 80 #80#40
-        self.increment = 5
-        self.current = 50#50
-        self.waveamount = 50
+        self.increment = 10
+        self.current = 10#50
+        self.waveamount = 10
         self.orgwaveamount = 10
         self.shotimer = Text(text=self.current,y = 0.35)
         self.wavelist = []
@@ -40,12 +40,17 @@ class WaveUI(Entity):
             self.dudes.append(x)
 
     def save(self):
-        return [self.waveamount,CURRENTwave]
+        CURRENTwave = self.wavenum
+
+        return [self.orgwaveamount,CURRENTwave]
 
     def load(self,amount):
         global CURRENTwave
+        print("enemy wave laoding")
         self.waveamount = amount[0]
+        self.orgwaveamount = amount[0]
         CURRENTwave = amount[1]
+        self.wavenum = CURRENTwave
     def makewave(self):
         #print(Costs.keys())
         while self.waveamount >=10:
@@ -72,14 +77,16 @@ class WaveUI(Entity):
                 self.makewave()
                 self.spawn.setwaveparam(self.wavelist)
                 print(self.wavelist)
-                print(self.spawn.enemyleft)
+                #print(self.spawn.enemyleft)
                 wavspan.Wave1 = self.wavelist
                 self.spawn.spawnfunce()
 
                 self.wavenum +=1
-                self.orgwaveamount += self.orgwaveamount
+                self.orgwaveamount += self.increment
                 self.waveamount = self.orgwaveamount
+                self.orgwaveamount = self.waveamount
                 self.wave.text = f"Wave{self.wavenum}"
+                print("waveamounts",self.orgwaveamount,self.waveamount)
             else:
                 self.current -= time.dt
 

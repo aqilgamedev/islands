@@ -25,7 +25,6 @@ STORECHANGES = []
 
 def save():
     """
-
     :return: (storechange in factory , drone paths)
     """
     modify = {}
@@ -37,8 +36,15 @@ def save():
         ep = [int(end.x),int(end.y)]
         modify[sp] = ep
 
+    modifyautofac = []
 
-    return (modify,STORECHANGES)
+    for tilei in STORECHANGES:
+        pos = (tilei.tile.position.x,tilei.tile.position.y)
+        modifyautofac.append(pos)
+
+
+
+    return (modify,modifyautofac)
 
 
 
@@ -52,7 +58,7 @@ class ConnectDronesPorts(Entity):
         self.builg = buildgrid.hoverch()
         self.selected_source = None
         self.drones = []
-        self.identicator = Entity(model="quad",scale=10,z=-5)
+        self.identicator = Entity(model="cube",scale=1,z=-9)
         self.active = False
         self.pf = buildgrid.Storeplace()
 
@@ -74,20 +80,25 @@ class ConnectDronesPorts(Entity):
         for i in data[0]:
             j = data[0][i]
             #print(data[0][i])
+            source = buildgrid.PLACED[ast.literal_eval(i)]
+            targetr = buildgrid.PLACED[(j[0],j[1])]
             self.drones.append(
-                drones.TransportDrone(source=buildgrid.PLACED[ast.literal_eval(i)],
-                                      target=buildgrid.PLACED[(j[0],j[1])]))
-            Dronespaths[buildgrid.PLACED[ast.literal_eval(i)]] = buildgrid.PLACED[(j[0],j[1])]
+                drones.TransportDrone(source=source,
+                                      target=targetr))
+            Dronespaths[source] = targetr
+            source.indit.world_position = (targetr.tile.x,targetr.tile.y)
+            targetr.indit.world_position = (source.tile.x,source.tile.y)
 
 
     def Changetoautomate(self,tilei):
-        STORECHANGES.append((tilei.tile.position.x,tilei.tile.position.y))
+
         newfac =fac.AutoCrafter(tilei)
+        STORECHANGES.append(newfac)
         buildgrid.PLACED[(tilei.tile.position.x,tilei.tile.position.y)] = newfac
         self.storeconnectors.append(newfac)
 
     def update(self):
-        global Dronespaths
+        global Dronespaths,STORECHANGES
         for i in self.storeconnectors:
             #lag inducer
             if i:
@@ -95,10 +106,11 @@ class ConnectDronesPorts(Entity):
             else:
                 print_info("removed yea")
                 self.storeconnectors.remove(i)
+                STORECHANGES.remove(i)
 
         deleate = None
         for i,j in Dronespaths.items():
-            if i in scene.entities and j in scene.entities:
+            if i and j:
                 pass 
             else:
                 print_info("removed pathway")
@@ -126,7 +138,7 @@ class ConnectDronesPorts(Entity):
             else:
                 if not self.pf.checkiffree(gridpos):
                     tile = buildgrid.PLACED[gridpos]
-            print(tile)
+           # print(tile)
             if hasattr(tile, "factory"):
                 if tile in self.storeconnectors:
                     return
@@ -138,16 +150,16 @@ class ConnectDronesPorts(Entity):
                 clicked_bldg = tile
                 if (clicked_bldg) in Dronespaths:
                     return
-                print("yep" , "no")
+                #print("yep" , "no")
                 print(clicked_bldg.drposrt,"let seee")
                 if self.selected_source is None:
-                    print("help?")
+                    #print("help?")
                     if clicked_bldg.drposrt:
                         return
                     # Step 1: Select source
-                    print("step2")
+                    #print("step2")
                     self.selected_source = clicked_bldg
-                    print(self.selected_source.nam)
+                    #print(self.selected_source.nam)
                     self.identicator.enabled = True
                     self.identicator.position = self.selected_source.position
                     #clicked_bldg.color = color.white
@@ -162,18 +174,21 @@ class ConnectDronesPorts(Entity):
 
                     if clicked_bldg != self.selected_source:
 
-                        print(clicked_bldg, "getting source now")
+                        #print(clicked_bldg, "getting source now")
 
                         self.drones.append(
                             drones.TransportDrone(source=self.selected_source,
                                            target=clicked_bldg))
                         Dronespaths[(self.selected_source)] = (clicked_bldg)
+                        self.selected_source.indit.world_position = (clicked_bldg.tile.world_position.x,clicked_bldg.tile.world_position.y)
+                        clicked_bldg.indit.world_position = (self.selected_source.tile.x,self.selected_source.tile.y)
+
                         #print(self.drones)
 
                         self.selected_source = None
 
                     # Reset selection color
-                    color_map = {'core': color.azure, 'factory': color.orange}
+
                     #self.selected_source.color = color_map.get(self.selected_source.building_type, color.gray)
                     selected_source = None
 

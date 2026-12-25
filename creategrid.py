@@ -122,6 +122,11 @@ class GridMaker:
 
 
     def colorit(self,noise):
+        """
+        bring color to the canvas
+        :param noise:
+        :return:
+        """
         realnoise = noise
         #print(realnoise)
         #print(chosen)
@@ -144,6 +149,7 @@ class GridMaker:
 
 
     def makingofrealmap(self):
+        """part of making the island mesh"""
         for y in range(self.height):
             for x in range(self.width):
                 self.truelevel.model.vertices += [Vec3(*e) + Vec3(x,y,0) for e in quad.generated_vertices]
@@ -156,6 +162,7 @@ class GridMaker:
                 self.truelevel.model.colors += colorr
 
         self.truelevel.model.generate()
+        self.truelevel.name = "mains"
         self.truelevel.collider = "box"
 
 
@@ -163,6 +170,7 @@ class GridMaker:
 
 
     def creatgrid(self):
+        """Makes an array like an empty canvas"""
         for y in range(self.height):
             for x in range(self.width):
                 self.gridpos[(x,y)] = Tile((x,y))

@@ -1,218 +1,409 @@
 [
     {
-        "(69, 16)": "raw titanium",
-        "(54, 30)": "raw titanium",
-        "(29, 25)": "raw titanium",
-        "(75, 65)": "raw titanium",
-        "(76, 32)": "coal",
-        "(23, 17)": "coal",
-        "(48, 31)": "coal",
-        "(63, 38)": "coal",
-        "(73, 67)": "coal",
-        "(32, 34)": "coal",
-        "(68, 29)": "coal",
-        "(80, 29)": "coal",
-        "(17, 16)": "coal",
-        "(77, 54)": "coal",
-        "(27, 19)": "coal",
-        "(73, 18)": "coal",
-        "(49, 19)": "coal",
-        "(20, 36)": "coal",
-        "(38, 18)": "coal",
-        "(37, 27)": "coal",
-        "(66, 35)": "coal",
-        "(28, 27)": "coal",
-        "(84, 59)": "coal",
-        "(68, 58)": "coal",
-        "(71, 28)": "iron",
-        "(22, 41)": "iron",
-        "(24, 46)": "iron",
-        "(27, 22)": "iron",
-        "(56, 33)": "iron",
-        "(79, 37)": "iron",
-        "(61, 18)": "iron",
-        "(84, 34)": "iron",
-        "(34, 43)": "iron",
-        "(78, 29)": "iron",
-        "(57, 52)": "iron",
-        "(35, 36)": "iron",
-        "(21, 19)": "iron",
-        "(67, 37)": "iron",
-        "(23, 35)": "iron",
-        "(80, 40)": "iron",
-        "(69, 23)": "stone",
-        "(85, 41)": "stone",
-        "(15, 38)": "stone",
-        "(80, 31)": "stone",
-        "(81, 31)": "stone",
-        "(16, 35)": "stone",
-        "(48, 17)": "stone",
-        "(71, 50)": "stone",
-        "(48, 15)": "stone",
-        "(68, 65)": "stone",
-        "(45, 45)": "stone",
-        "(83, 70)": "stone",
-        "(73, 30)": "stone",
-        "(79, 59)": "stone",
-        "(38, 44)": "stone",
-        "(46, 28)": "stone",
-        "(61, 33)": "stone",
-        "(33, 21)": "stone",
-        "(56, 29)": "stone",
-        "(71, 29)": "tree",
-        "(65, 50)": "tree",
-        "(27, 25)": "tree",
-        "(60, 43)": "tree",
-        "(35, 26)": "tree",
-        "(36, 34)": "tree",
-        "(74, 51)": "tree",
-        "(27, 17)": "tree",
-        "(40, 28)": "tree",
-        "(61, 42)": "tree",
-        "(77, 35)": "tree",
-        "(74, 63)": "tree",
-        "(42, 31)": "tree"
+        "(72, 36)": "stone",
+        "(68, 35)": "stone",
+        "(70, 36)": "stone",
+        "(73, 56)": "stone miner",
+        "(76, 48)": "stone miner",
+        "(68, 51)": "box",
+        "(72, 55)": "electric miner",
+        "(75, 57)": "drone_unloader",
+        "(75, 56)": "steamgen",
+        "(73, 57)": "electric miner",
+        "(73, 58)": "drone_loader",
+        "(79, 56)": "drone_unloader",
+        "(79, 55)": "bulletrounds",
+        "(78, 59)": "vault",
+        "(77, 59)": "drone_unloader",
+        "(75, 70)": "drone_loader",
+        "(80, 55)": "gun turret",
+        "(76, 70)": "electric miner",
+        "(74, 72)": "drone_unloader",
+        "(77, 71)": "electric miner",
+        "(77, 72)": "drone_loader",
+        "(81, 71)": "stone miner",
+        "(74, 64)": "drone_unloader",
+        "(74, 63)": "foundry",
+        "(78, 58)": "drone_loader",
+        "(74, 52)": "vault",
+        "(75, 52)": "drone_loader",
+        "(72, 54)": "drone_loader",
+        "(73, 52)": "drone_unloader",
+        "(72, 57)": "electric miner",
+        "(71, 57)": "drone_loader",
+        "(79, 54)": "drone_unloader",
+        "(78, 60)": "drone_loader",
+        "(74, 62)": "drone_unloader",
+        "(75, 67)": "vault",
+        "(75, 66)": "drone_loader",
+        "(76, 67)": "drone_loader",
+        "(80, 69)": "bench",
+        "(75, 68)": "drone_unloader",
+        "(78, 63)": "drone_unloader",
+        "(79, 63)": "vault",
+        "(82, 54)": "box",
+        "(82, 55)": "box",
+        "(75, 63)": "drone_loader",
+        "(86, 71)": "box",
+        "(86, 70)": "box",
+        "(86, 69)": "box",
+        "(85, 68)": "box",
+        "(85, 67)": "box",
+        "(85, 66)": "box",
+        "(85, 65)": "box",
+        "(82, 56)": "box",
+        "(82, 57)": "box",
+        "(83, 58)": "box",
+        "(83, 59)": "box",
+        "(83, 60)": "box",
+        "(84, 61)": "box",
+        "(84, 62)": "box",
+        "(84, 63)": "box",
+        "(67, 45)": "electric miner",
+        "(79, 59)": "drone_loader",
+        "(80, 66)": "vault",
+        "(80, 65)": "drone_unloader",
+        "(79, 66)": "drone_loader",
+        "(79, 72)": "steamgen",
+        "(80, 72)": "drone_unloader",
+        "(79, 70)": "electric miner",
+        "(79, 69)": "drone_loader",
+        "(82, 73)": "vault",
+        "(83, 73)": "drone_loader",
+        "(81, 73)": "drone_unloader",
+        "(71, 67)": "vault",
+        "(71, 68)": "drone_unloader",
+        "(74, 67)": "drone_loader",
+        "(78, 69)": "drone_loader",
+        "(69, 63)": "stone furnace",
+        "(69, 64)": "drone_unloader",
+        "(68, 60)": "steamgen",
+        "(70, 59)": "electric miner",
+        "(80, 67)": "drone_loader",
+        "(67, 60)": "drone_unloader",
+        "(68, 70)": "bench",
+        "(68, 66)": "drone_unloader",
+        "(68, 67)": "vault",
+        "(68, 63)": "drone_loader",
+        "(78, 70)": "electric miner",
+        "(81, 66)": "drone_loader",
+        "(66, 63)": "bench",
+        "(71, 66)": "drone_loader",
+        "(84, 65)": "gun turret",
+        "(83, 65)": "bulletrounds",
+        "(83, 66)": "drone_unloader",
+        "(76, 76)": "gun turret",
+        "(85, 75)": "gun turret",
+        "(76, 75)": "bulletrounds",
+        "(75, 75)": "drone_unloader",
+        "(70, 67)": "drone_loader",
+        "(82, 74)": "drone_loader",
+        "(77, 75)": "drone_unloader",
+        "(86, 75)": "box",
+        "(72, 67)": "drone_loader",
+        "(81, 75)": "electric miner",
+        "(70, 71)": "arc furnace",
+        "(82, 72)": "drone_loader",
+        "(70, 72)": "drone_unloader",
+        "(70, 70)": "drone_unloader",
+        "(73, 70)": "drone_unloader",
+        "(80, 75)": "drone_loader",
+        "(66, 56)": "drone_unloader",
+        "(66, 57)": "vault",
+        "(73, 71)": "vault",
+        "(71, 55)": "electric miner",
+        "(74, 46)": "rocketsilo",
+        "(79, 62)": "drone_loader",
+        "(78, 51)": "bench",
+        "(74, 49)": "drone_unloader",
+        "(72, 71)": "drone_loader",
+        "(72, 48)": "steamgen",
+        "(71, 48)": "drone_unloader",
+        "(71, 54)": "drone_loader",
+        "(69, 52)": "vault",
+        "(69, 53)": "drone_unloader",
+        "(69, 51)": "drone_loader",
+        "(74, 48)": "alloyfurance",
+        "(74, 44)": "Guidance",
+        "(75, 44)": "drone_unloader",
+        "(74, 43)": "drone_unloader",
+        "(80, 63)": "drone_loader",
+        "(70, 52)": "drone_loader",
+        "(72, 46)": "electrolyser",
+        "(73, 72)": "steamgen",
+        "(73, 44)": "drone_unloader",
+        "(70, 60)": "drone_loader",
+        "(73, 48)": "drone_unloader",
+        "(76, 46)": "radar",
+        "(71, 71)": "drone_loader",
+        "(67, 57)": "drone_loader",
+        "(66, 58)": "drone_loader",
+        "(81, 53)": "box",
+        "(80, 53)": "box",
+        "(75, 53)": "box",
+        "(74, 53)": "box",
+        "(73, 53)": "box",
+        "(81, 61)": "bench"
     },
     {
         "name": "player",
         "pos": [
-            73.45149230957031,
-            69.37230682373047,
+            78.027587890625,
+            46.921390533447266,
             -3.0
         ]
     },
     {
-        "bench": 1,
-        "stone furnace": 0,
-        "foundry": 0,
-        "stone miner": 0,
-        "electric miner": 0,
-        "arc furnace": 0,
-        "box": 0,
-        "gun turret": 0,
+        "bench": 5,
+        "stone furnace": 2,
+        "foundry": 2,
+        "stone miner": 4,
+        "electric miner": 12,
+        "arc furnace": 4,
+        "box": 59,
+        "gun turret": 4,
         "cannon": 0,
-        "radar": 0,
-        "rocketsilo": 0,
-        "alloyfurance": 0,
-        "electrolyser": 0,
-        "Guidance": 0,
-        "drone_loader": 0,
-        "drone_unloader": 0,
-        "vault": 0,
-        "bulletrounds": 0,
-        "steamgen": 0
+        "radar": 2,
+        "rocketsilo": 3,
+        "alloyfurance": 2,
+        "electrolyser": 2,
+        "Guidance": 3,
+        "drone_loader": 40,
+        "drone_unloader": 33,
+        "vault": 11,
+        "bulletrounds": 4,
+        "steamgen": 8,
+        "cannonrounds": 0
     },
     {
-        "wood": 0,
-        "stone": 0,
-        "iron": 0,
-        "coal": 2,
-        "cast iron": 0,
-        "brick": 0,
-        "titanium ingot": 0,
-        "raw titanium": 0
+        "wood": 20,
+        "stone": 96,
+        "iron": 30,
+        "coal": 3,
+        "cast iron": 6,
+        "brick": 31,
+        "titanium ingot": 52,
+        "raw titanium": 17
     },
     {
-        "(68, 15)": "raw titanium",
-        "(70, 17)": "raw titanium",
-        "(69, 15)": "raw titanium",
-        "(68, 16)": "raw titanium",
-        "(69, 17)": "raw titanium",
-        "(70, 16)": "raw titanium",
-        "(55, 29)": "raw titanium",
-        "(53, 31)": "raw titanium",
-        "(54, 29)": "raw titanium",
-        "(53, 30)": "raw titanium",
-        "(54, 31)": "raw titanium",
-        "(55, 30)": "raw titanium",
-        "(77, 31)": "coal",
-        "(75, 33)": "coal",
-        "(76, 31)": "coal",
-        "(75, 32)": "coal",
-        "(76, 33)": "coal",
-        "(77, 32)": "coal",
-        "(24, 16)": "coal",
-        "(22, 18)": "coal",
-        "(23, 16)": "coal",
-        "(22, 17)": "coal",
-        "(23, 18)": "coal",
-        "(24, 17)": "coal",
-        "(72, 27)": "iron",
-        "(70, 29)": "iron",
-        "(71, 27)": "iron",
-        "(70, 28)": "iron",
-        "(71, 29)": "iron",
-        "(72, 28)": "iron",
-        "(21, 40)": "iron",
-        "(23, 42)": "iron",
-        "(22, 40)": "iron",
-        "(21, 41)": "iron",
-        "(22, 42)": "iron",
-        "(23, 41)": "iron",
-        "(70, 22)": "stone",
-        "(68, 24)": "stone",
-        "(69, 22)": "stone",
-        "(68, 23)": "stone",
-        "(69, 24)": "stone",
-        "(70, 23)": "stone",
-        "(86, 40)": "stone",
-        "(84, 42)": "stone",
-        "(85, 40)": "stone",
-        "(84, 41)": "stone",
-        "(85, 42)": "stone",
-        "(86, 41)": "stone"
+        "(81, 75)": "raw titanium",
+        "(83, 77)": "raw titanium",
+        "(82, 75)": "raw titanium",
+        "(81, 76)": "raw titanium",
+        "(82, 77)": "raw titanium",
+        "(83, 76)": "raw titanium",
+        "(78, 46)": "raw titanium",
+        "(76, 48)": "raw titanium",
+        "(77, 46)": "raw titanium",
+        "(76, 47)": "raw titanium",
+        "(77, 48)": "raw titanium",
+        "(78, 47)": "raw titanium",
+        "(79, 70)": "coal",
+        "(78, 68)": "coal",
+        "(77, 69)": "coal",
+        "(78, 70)": "coal",
+        "(79, 69)": "coal",
+        "(71, 55)": "coal",
+        "(73, 57)": "coal",
+        "(72, 55)": "coal",
+        "(71, 56)": "coal",
+        "(72, 57)": "coal",
+        "(73, 56)": "coal",
+        "(83, 69)": "iron",
+        "(81, 71)": "iron",
+        "(82, 69)": "iron",
+        "(81, 70)": "iron",
+        "(82, 71)": "iron",
+        "(83, 70)": "iron",
+        "(76, 69)": "iron",
+        "(78, 71)": "iron",
+        "(76, 70)": "iron",
+        "(77, 71)": "iron",
+        "(68, 43)": "stone",
+        "(66, 45)": "stone",
+        "(67, 43)": "stone",
+        "(66, 44)": "stone",
+        "(67, 45)": "stone",
+        "(68, 44)": "stone",
+        "(70, 59)": "stone",
+        "(71, 57)": "stone",
+        "(70, 58)": "stone",
+        "(71, 59)": "stone",
+        "(72, 58)": "stone"
     },
     [
-        20,
+        80,
+        31
+    ],
+    [
+        43.20417789999999,
         0
     ],
     [
-        54.752082099999996,
-        0
-    ],
-    [
-        {},
-        []
-    ],
-    {
-        "(0, 100)": [
+        {
+            "(72, 54)": [
+                73,
+                52
+            ],
+            "(75, 52)": [
+                75,
+                57
+            ],
+            "(73, 58)": [
+                77,
+                59
+            ],
+            "(78, 58)": [
+                79,
+                56
+            ],
+            "(78, 60)": [
+                74,
+                62
+            ],
+            "(71, 57)": [
+                77,
+                59
+            ],
+            "(75, 66)": [
+                74,
+                64
+            ],
+            "(76, 67)": [
+                79,
+                54
+            ],
+            "(79, 59)": [
+                80,
+                65
+            ],
+            "(79, 66)": [
+                74,
+                72
+            ],
+            "(83, 73)": [
+                80,
+                72
+            ],
+            "(79, 69)": [
+                81,
+                73
+            ],
+            "(74, 67)": [
+                71,
+                68
+            ],
+            "(75, 70)": [
+                75,
+                68
+            ],
+            "(77, 72)": [
+                75,
+                68
+            ],
+            "(70, 60)": [
+                73,
+                44
+            ],
+            "(69, 51)": [
+                71,
+                48
+            ],
+            "(67, 57)": [
+                74,
+                43
+            ],
+            "(75, 63)": [
+                78,
+                63
+            ],
+            "(79, 62)": [
+                75,
+                44
+            ],
+            "(80, 63)": [
+                74,
+                49
+            ],
+            "(71, 71)": [
+                73,
+                70
+            ],
+            "(80, 75)": [
+                70,
+                72
+            ],
+            "(78, 69)": [
+                70,
+                70
+            ],
+            "(72, 71)": [
+                73,
+                48
+            ],
+            "(71, 54)": [
+                66,
+                56
+            ],
+            "(66, 58)": [
+                67,
+                60
+            ]
+        },
+        [
             [
-                68,
-                156
+                74.0,
+                63.0
             ],
             [
-                77,
-                169
+                69.0,
+                63.0
+            ],
+            [
+                70.0,
+                71.0
+            ]
+        ]
+    ],
+    {
+        "(0, -100)": [
+            [
+                75,
+                -37
+            ],
+            [
+                43,
+                -33
+            ]
+        ],
+        "(0, 100)": [
+            [
+                60,
+                136
+            ],
+            [
+                81,
+                184
             ]
         ],
         "(-100, 0)": [
             [
-                -19,
-                46
+                -18,
+                37
             ],
             [
-                -43,
-                79
-            ]
-        ],
-        "(0, -100)": [
-            [
-                64,
-                -59
-            ],
-            [
-                83,
-                -42
+                -30,
+                24
             ]
         ],
         "(100, 0)": [
             [
-                160,
-                55
+                162,
+                48
             ],
             [
-                172,
-                77
+                173,
+                78
             ]
         ]
     }

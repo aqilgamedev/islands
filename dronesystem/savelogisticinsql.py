@@ -1,8 +1,8 @@
-import mysql.connector as ms
+import csv
 from ursina import *
 import buildgrid as pla
-stuff = ["drone_loader","drone_unloader"]
-
+stuff = ["vault"]
+#csv actualy
 #items
 
 AllBLOCKS = {}
@@ -19,27 +19,46 @@ def GAAB():
             AllBLOCKS[i] = pla.PLACED[i]
 
 
+
+
 def saveinsql():
     GAAB()
-    with ms.connect(host="localhost", user="root", passwd="sql@1234",database="csprj") as mycon:
-        removeprev = "truncate table logistics"
+    with open("connection.csv","w",newline="") as csvf:
+        wc = csv.writer(csvf)
         for i in AllBLOCKS:
             x = i[0]
             y = i[1]
             block = AllBLOCKS[i]
-            itemsammount = block
-            type = block.holdtype
-            mcursor = mycon.cursor()
-            mcursor.execute("select * from logistic")
-            com = "insert into logistic values(%s,%s)"
-            data = (x,y,block.nam,itemsammount,type)
-            mcursor.execute(com,data)
-            mycon.commit()
+            itemsammount = len(block.items)
+            typel = block.itemtype
+            data = (x,y,block.nam,itemsammount,typel)
+            wc.writerow(data)
+            print(data)
+           #mcursor.execute(com,data)
 
 
+def loadfromcsv():
+    with open("connection.csv","r",newline="") as csvr:
+        reader = csv.reader(csvr)
+        try:
+            for v in reader:
+                pos = (int(v[0]),int(v[1]))
+                itemam = int(v[3])
+                typel = v[4]
+                #vault specific
+                vaultb = pla.PLACED[pos]
+                l = [typel for _ in range(itemam)]
 
+                #print(l,"csv loaded")
+                if l != []:
+                    print(typel)
+                    if typel != "":
+                        print("??")
+                        vaultb.items = l
+                        vaultb.itemtype = typel
+        except:
+            print("empty csv file")
 
-
-        #print(x,y,block.nam,itemsammount,type)
+    #(x,y,block.nam,itemsammount,type)
 
 

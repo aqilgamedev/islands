@@ -25,11 +25,12 @@ import wavesystems.waves as wave
 import wavesystems.spawners as sp
 import resnodegen
 import  mainmenu.pausemenu as pm
+
 import items.launchbutton as launchb
 import buildremoveselect as brs
 import items.wrench as wrench
 import wavesystems.enemynests as nestload
-
+import dronesystem.savelogisticinsql as loadcsvd
 nature = {
     "tree":Tree,
     "stone":Stone,
@@ -52,7 +53,7 @@ nature = {
 
 class LoadWorld(Entity):
     def __init__(self, gridd):
-        global blocks
+        #global blocks
         #print(gridd)
 
         super().__init__()
@@ -73,7 +74,7 @@ class LoadWorld(Entity):
 
 
         save = buildgrid.Storeplace()
-
+        #place the blocks
         blocksload(self.datar[2])
         builder = brs.Buildingsustem()
         blockss =   self.datar[0]
@@ -129,6 +130,7 @@ class LoadWorld(Entity):
         self.inv = ImprovedInventory()
         self.playerm = player(self.grid, self.inv)
         self.playerm.tile.position = playerp["pos"]
+        #self.playerm.tries = playerp["tries"]
         #buildscript
         self.Building = buildbutton.Building(self.grid,self.inv.ui)
         self.thegun = BaseGun(self.playerm)
@@ -172,8 +174,13 @@ class LoadWorld(Entity):
         self.wavev = wave.WaveUI(self.spawner,self.days)
         self.wavev.load(self.datar[5])
 
+        loadcsvd.loadfromcsv()
+
         self.build = Entity(model="quad",z=-3,texture="tilebuild.png")
         self.pause = False
+
+
+
 
     def update(self):
         if self.Building.builder.currentstate == "build":

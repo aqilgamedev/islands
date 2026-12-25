@@ -3,7 +3,8 @@ import dronesystem.connector as connect
 
 class Wrenchui:
     def __init__(self,buildsystem):
-        self.button = Button(scale=0.08,position=(-0.4,-0.4),text="12")#,icon="images/remote.png"
+        self.button = Button(scale=0.08,position=(-0.4,-0.4),icon="items/wrench.png")
+        self.button.icon.scale = (1.5, 1.5)#,icon="images/remote.png"
         self.indicator = Text(text="Wrench active", position=(-0.28, -.3), scale=1.5, color=color.black)
         self.indicator.disable()
         self.wrench = connect.ConnectDronesPorts()

@@ -38,6 +38,7 @@ class Bullet(Entity):
             if hasattr(self.bulle.intersects().entity,"layer"):
                 if self.bulle.intersects().entity.layer == "enemy":
                     self.bulle.intersects().entity.health -= 5
+                    self.bulle.intersects().entity.orgg.damged()
                     print(self.bulle.intersects().entity.health)
                     destroy(self.bulle)
                     destroy(self)

@@ -9,7 +9,7 @@ import creategrid
 
 class Enemy(Entity):
     def __init__(self,player,pos,spawn):
-        self.enemy = Entity(model="cube",z=-3,name="not a part",color=color.white10)#color.white10
+        self.enemy = Entity(model="cube",z=-3,name="not a part",color=color.white10,orgg=self)#color.white10
         super().__init__(parent=self.enemy)
         self.move = Entity(parent= self.enemy,scale=(.3,.3),rotation=(0,0,180))
         self.animation = Animation("zomcat",parent= self.move,loop=True,autoplay=True)
@@ -60,8 +60,18 @@ class Enemy(Entity):
         #self.animation.disable()
         return self.enemy
 
+    def damged(self):
+
+        self.enemy.color = color.red
+        invoke(self.damagn,delay=.8)
+
 
             #print(self.enemy.position)
+
+    def damagn(self):
+        self.enemy.color = color.white10
+
+
 
     def update(self):
         pos = (int(self.enemy.x),int(self.enemy.y))
@@ -70,7 +80,7 @@ class Enemy(Entity):
             #self.animation.enabled()
             self.speed = 4
 
-        if self.enemy.health < 0:
+        if self.enemy.health <= 0:
             self.enemy.position = 0
             self.spawn.enemyleft -= 1
             if self.enemy in self.spawn.active:
@@ -139,7 +149,7 @@ class Enemy(Entity):
             for other in self.spawn.active:
                 if other != self.enemy:
                     if other.dead:
-                        return
+                        continue
                     diff = self.enemy.position - other.position
                     diff.z = 0
                     d = diff.length()

@@ -42,43 +42,48 @@ class ElectricMiner(Place):
             color=color.white
         )
 
+        self.intial = False
+
     def update(self):
-        if ((int(self.tile.position.x), int(self.tile.position.y))) in resnodegen.Nodes.keys():
-            res = resnodegen.Nodes[((int(self.tile.position.x), int(self.tile.position.y)))]
-            self.onres = True
-            #self.statustext.text = "feed coal"
-            self.statustext.color = color.red
-            self.type = res
-        else:
-            self.statustext.text = "wrong tile"
+        if not self.intial:
+            self.intial = True
+            pos = (int(self.tile.position.x), int(self.tile.position.y))
+
+            if ((int(self.tile.position.x), int(self.tile.position.y))) in resnodegen.Nodes.keys():
+                res = resnodegen.Nodes[((int(self.tile.position.x), int(self.tile.position.y)))]
+                self.onres = True
+                #self.statustext.text = "feed coal"
+                self.statustext.color = color.red
+                self.type = res
+            else:
+                self.statustext.text = "wrong tile"
+                return
 
         if self.tile.pactive:
             self.active = True
-            print_info("started mining")
-        else:
-            self.active = False
-
-        if self.active:
             self.statustext.text = "mining"
             self.statustext.color = color.black
             if self.cact < 0:
-                #print("yes")
-                #self.active = False
+                # print("yes")
+                # self.active = False
                 self.cact = self.activetime
-                #self.health.disable()
+                # self.health.disable()
 
-                #self.health.value = self.activetime
+                # self.health.value = self.activetime
             else:
                 self.cact -= time.dt
                 self.health.value -= 1
 
             if self.cd <= 0:
                 self.cd = self.delay
-                #inv.ITEMS[self.type] += 2'
+                # inv.ITEMS[self.type] += 2'
                 self.items.append(self.type)
             else:
                 self.cd -= time.dt
-            self.label.text = f"{len(self.items)}"
+        self.label.text = f"{len(self.items)}"
+            #print_info("started mining")
+
+
 
 
 

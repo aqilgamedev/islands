@@ -14,9 +14,8 @@ class Bulletrounds(Place):
         #print(self.tile.position)
 
         self.recipe = {
-            "inp": [["coal", 5],
-                    ["iron", 1]],
-            "outp": [self.item_makes, 5]
+            "inp": [["iron", 1]],
+            "outp": [self.item_makes, 20]
         }
 
         self.product = []

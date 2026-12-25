@@ -124,7 +124,7 @@ recipe = [
     {
         "name": "electric miner",
         "need": [["cast iron", 10],
-                ["titanium ingot",5]],
+                ["brick",5]],
         "info": "mines stuff with electricity",
         "outp": ["electric miner", 1]
     },
@@ -273,9 +273,10 @@ class CraftingUi(Entity):
                     inventory.ITEMS[x[0]] = inventory.ITEMS[x[0]] - x[1]
                     if rec["outp"][0] in bb.blocks:
                         blocks = bb.blocks
-                    else:
-                        blocks = bb.turrets
-                    blocks[rec["outp"][0]] += rec["outp"][1]
+                        blocks[rec["outp"][0]] += rec["outp"][1]
+                        bb.blocks = blocks
+
+
             #inventory.addtoamount(rec["outp"][0],rec["outp"][1])
 
             #self.prev.pop()
@@ -293,7 +294,9 @@ class CraftingUi(Entity):
         rec = recipe[args[0]]
         if self.cancraft(rec):
             for x in rec["need"]:
-                inventory.ITEMS[x[0]] = inventory.ITEMS[x[0]] - x[1]
+                point = inventory.ITEMS[x[0]] - x[1]
+                inventory.ITEMS[x[0]] = point
+                #i don't know a ood name
             #inventory.addtoamount(rec["outp"][0],rec["outp"][1])
             #self.prev.pop()
            # self.wp.content = tuple(self.prev)
@@ -309,11 +312,15 @@ class CraftingUi(Entity):
 
 
     def cancraft(self,rec):
+        check = False
         for x in rec["need"]:
             if inventory.ITEMS[x[0]] - x[1] >= 0:
-                return  True
+                check = True
             else:
                 return  False
+
+        return check
+
 
 
 
